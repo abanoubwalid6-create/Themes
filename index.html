@@ -8,7 +8,19 @@
 <meta property="og:title" content="Xiaomi Studio">
 <meta property="og:description" content="Themes, wallpapers and community channels for Xiaomi fans.">
 <meta property="og:type" content="website">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://abanoubwalid6-create.github.io/Themes/">
+<meta property="og:url" content="https://abanoubwalid6-create.github.io/Themes/">
+<meta property="og:site_name" content="Xiaomi Studio">
+<meta property="og:image" content="https://abanoubwalid6-create.github.io/Themes/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Xiaomi Studio - themes, wallpapers and community channels for Xiaomi fans">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_EG">
+<meta name="twitter:title" content="Xiaomi Studio">
+<meta name="twitter:description" content="Themes, wallpapers and community channels for Xiaomi fans.">
+<meta name="twitter:image" content="https://abanoubwalid6-create.github.io/Themes/og-cover.png">
 <link rel="preconnect" href="https://t.me" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e0d0b'/%3E%3Crect x='3' y='3' width='58' height='58' rx='12' fill='none' stroke='%23c9a96b' stroke-width='2'/%3E%3Ctext x='32' y='41' font-family='Georgia,serif' font-size='24' fill='%23c9a96b' text-anchor='middle'%3EXS%3C/text%3E%3C/svg%3E">
 <title>Xiaomi Studio</title>
@@ -334,7 +346,7 @@ html[data-theme="light"] .hero{--tb:#101014;--fg:#f6f4ee;--hi:#ffd60a}
 @keyframes kfl{50%{transform:translate3d(0,-14px,0) scale(1.05)}}
 @media(prefers-reduced-motion:reduce){.sh{animation:none}}
 /* sections as bento */
-.sec{padding:30px 0 4px;content-visibility:visible}
+.sec{padding:30px 0 4px;content-visibility:auto;contain-intrinsic-size:auto 420px}
 .sec h2{font-size:.78rem;font-weight:900;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin:0 4px 12px}
 .sec .sub{display:none}
 .list{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:158px;gap:10px;border:0}
@@ -392,7 +404,7 @@ html[data-theme="light"] .dock button.on{color:#ffd60a}
 @keyframes kblur{0%,100%{opacity:1}50%{opacity:.35}}
 @media(prefers-reduced-motion:reduce){.kbd i{animation:none}}
 /* contact: full-bleed band at the end of the page, not a card */
-.band{--bfg:#101014;--bcirc:#101014;--bcircfg:#ff6900;--benv:#ffd60a;position:relative;width:100vw;margin:44px calc(50% - 50vw) 0;padding:40px max(20px,calc((100% - 560px)/2)) 46px;background:linear-gradient(160deg,#ff6900,#ff9a3d 55%,#ffc24a);color:var(--bfg);overflow:hidden;isolation:isolate}
+.band{content-visibility:auto;contain-intrinsic-size:auto 320px;--bfg:#101014;--bcirc:#101014;--bcircfg:#ff6900;--benv:#ffd60a;position:relative;width:100vw;margin:44px calc(50% - 50vw) 0;padding:40px max(20px,calc((100% - 560px)/2)) 46px;background:linear-gradient(160deg,#ff6900,#ff9a3d 55%,#ffc24a);color:var(--bfg);overflow:hidden;isolation:isolate}
 html[data-theme="light"] .band{--bfg:#f6f4ee;--bcirc:#ff6900;--bcircfg:#101014;--benv:#ff6900;background:linear-gradient(160deg,#1b1b22,#101014 60%,#15151b)}
 .band::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(135deg,rgba(0,0,0,.06) 0 2px,transparent 2px 11px)}
 html[data-theme="light"] .band::before{background:repeating-linear-gradient(135deg,rgba(255,255,255,.07) 0 2px,transparent 2px 11px)}
@@ -414,6 +426,52 @@ html[dir="rtl"] .be:hover i{transform:scaleX(-1) translateX(3px)}
 @media (max-width:380px){.ctag{padding:0 10px}.ctag svg{display:block}.ctag [data-i18n]{display:none}}
 .ctag:hover{background:var(--gold)}
 @media(prefers-reduced-motion:reduce){.envwrap,.fl{animation:none}}
+/* v3: search, chips, stats, updates, share */
+.search{display:flex;align-items:center;gap:10px;height:52px;padding:0 16px;border-radius:999px;background:var(--surface);box-shadow:0 0 0 1px var(--line2);color:var(--muted);margin-bottom:10px}
+.search input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--text);font:inherit;font-weight:700;font-size:.92rem}
+.search input::placeholder{color:var(--muted);opacity:.8}
+.search input::-webkit-search-cancel-button{display:none}
+.search .clr[hidden]{display:none}
+.search .clr{flex:none;width:28px;height:28px;border-radius:50%;background:var(--line2);color:var(--text);font-size:.9rem;display:grid;place-items:center;line-height:1}
+.cats{display:flex;gap:8px;overflow-x:auto;margin:0 -12px 12px;padding:2px 12px 8px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:none;height:36px;padding:0 16px;border-radius:999px;background:var(--surface);color:var(--text);font-weight:800;font-size:.78rem;box-shadow:0 0 0 1px var(--line2);transition:background .3s,color .3s,transform .4s var(--spring)}
+.cat:active{transform:scale(.93)}
+.cat.on{background:#ffd60a;color:#101014;box-shadow:none}
+html[data-theme="light"] .cat.on{background:#101014;color:#ffd60a}
+.ch.hide{display:none}
+.list.f .ch{grid-column:auto!important;grid-row:auto!important}
+.list.f.one .ch:not(.hide){grid-column:1/3!important}
+.nores{padding:26px 10px;text-align:center;color:var(--muted);font-weight:700;font-size:.9rem}
+.stats{display:flex;gap:8px;margin-top:10px;padding:16px 10px;border-radius:var(--rad);background:var(--surface);box-shadow:0 0 0 1px var(--line2)}
+.st{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px}
+.st b{font-size:1.3rem;font-weight:900;letter-spacing:-.02em}
+.st i{font-style:normal;font-size:.64rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.upd{--c:#ff7a66;position:relative;display:flex;align-items:center;gap:14px;padding:18px;border-radius:var(--rad);background:var(--c);color:var(--ink);overflow:hidden;isolation:isolate;transition:transform .5s var(--spring)}
+.upd:hover{transform:translateY(-3px) rotate(-.4deg)}
+.upd:active{transform:scale(1.02,.96)}
+.udot{flex:none;width:12px;height:12px;border-radius:50%;background:var(--ink);animation:kpulse 2.2s ease-in-out infinite}
+@keyframes kpulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.45}}
+.utx{flex:1;min-width:0;display:flex;flex-direction:column}
+.uk{font-size:.64rem;font-weight:900;letter-spacing:.18em;text-transform:uppercase;opacity:.75}
+.un{font-size:1.15rem;font-weight:900;letter-spacing:-.02em;line-height:1.15;margin-top:3px}
+.um{font-size:.74rem;font-weight:700;opacity:.75;margin-top:3px;direction:ltr;unicode-bidi:isolate}
+html[dir="rtl"] .um{text-align:end}
+.ugo{flex:none;width:38px;height:38px;border-radius:50%;background:var(--ink);color:#ff7a66;display:grid;place-items:center;font-weight:900}
+html[dir="rtl"] .ugo{transform:scaleX(-1)}
+.shr{flex:none;width:52px;height:52px;border-radius:50%;border:2px solid var(--fg);color:var(--fg);display:grid;place-items:center;transition:transform .5s var(--spring),background .3s,color .3s}
+.shr:hover{background:var(--fg);color:var(--tb)}
+.shr:active{transform:scale(.88)}
+@media (max-width:340px){
+  .bf{display:none}
+  #langBtn{width:68px}
+  .ch .nm{font-size:1.25rem}
+  .ch:nth-child(2) .nm{font-size:1.35rem}
+  .gbd .nm{font-size:1.45rem}
+  .ch .ds{font-size:.68rem}
+  .ch:nth-child(2) .ds{font-size:.74rem}
+}
+@media(prefers-reduced-motion:reduce){.udot{animation:none}}
 </style>
 </head>
 <body>
@@ -437,16 +495,35 @@ html[dir="rtl"] .be:hover i{transform:scaleX(-1) translateX(3px)}
       <div class="cta rv" style="--i:4">
         <a class="btn btn-main" href="https://t.me/redmi3321" target="_blank" rel="noopener" data-i18n="join">Join Telegram ↗</a>
         <a class="btn btn-ghost" href="#channels" data-i18n="explore">Explore channels</a>
+        <button class="shr" type="button" id="shareBtn" aria-label="Share this page"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.4 10.7l7.2-4.4M8.4 13.3l7.2 4.4"/></svg></button>
       </div>
     </section>
     <section class="sec" id="channels">
       <h2 class="rv" data-i18n="channelsTitle">Channels</h2><div class="sub rv"></div>
-      <div class="list">
-        <a class="ch rv" style="--i:1;--c:#6cc4ff;grid-column:1/2;grid-row:1/3" href="https://t.me/redmi3321" target="_blank" rel="noopener"><span class="no">01</span><span class="txt"><span class="nm" data-i18n="telegramTitle">Telegram</span><span class="ds" data-i18n="telegramDesc">Main updates and releases.</span></span><span class="go">→</span></a>
-        <a class="ch rv" style="--i:2;--c:#b69cff;grid-column:2/3;grid-row:1/2" href="https://t.me/themes345" target="_blank" rel="noopener"><span class="no">02</span><span class="txt"><span class="nm" data-i18n="communityTitle">Community</span><span class="ds" data-i18n="communityDesc">Talk, ask and share with Xiaomi fans.</span></span><span class="go">→</span></a>
-        <a class="ch rv" style="--i:3;--c:#ffd60a;grid-column:2/3;grid-row:2/3" href="https://t.me/themesXiaomia" target="_blank" rel="noopener"><span class="no">03</span><span class="txt"><span class="nm" data-i18n="wallpaperTitle">Wallpapers</span><span class="ds" data-i18n="wallpaperDesc">4K wallpapers and visual packs.</span></span><span class="go">→</span></a>
-        <a class="ch rv gbd" style="--i:4;--c:#7cf5c0;grid-column:1/3;grid-row:3/4" href="https://t.me/redmi3321/568" target="_blank" rel="noopener"><span class="no">04</span><span class="txt"><span class="nm" data-i18n="gboardTitle">Gboard Blur</span><span class="ds" data-i18n="gboardDesc">Frosted glass for your keyboard.</span></span><span class="ex kbd" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="go">→</span></a>
+      <div class="search rv"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2"/></svg><input id="chSearch" type="search" autocomplete="off" aria-label="Search channels"><button class="clr" type="button" id="chClear" aria-label="Clear search" hidden>&times;</button></div>
+      <div class="cats rv" role="group" aria-label="Channel categories">
+        <button class="cat on" type="button" data-cat="all" data-i18n="catAll">All</button>
+        <button class="cat" type="button" data-cat="themes" data-i18n="catThemes">Themes</button>
+        <button class="cat" type="button" data-cat="wallpapers" data-i18n="catWallpapers">Wallpapers</button>
+        <button class="cat" type="button" data-cat="updates" data-i18n="catUpdates">Updates</button>
+        <button class="cat" type="button" data-cat="community" data-i18n="catCommunity">Community</button>
       </div>
+      <div class="nores" id="chNoRes" hidden><span data-i18n="noRes">No channels match that.</span></div>
+      <div class="list">
+        <a class="ch rv" data-cat="updates" style="--i:1;--c:#6cc4ff;grid-column:1/2;grid-row:1/3" href="https://t.me/redmi3321" target="_blank" rel="noopener"><span class="no">01</span><span class="txt"><span class="nm" data-i18n="telegramTitle">Telegram</span><span class="ds" data-i18n="telegramDesc">Main updates and releases.</span></span><span class="go">→</span></a>
+        <a class="ch rv" data-cat="community" style="--i:2;--c:#b69cff;grid-column:2/3;grid-row:1/2" href="https://t.me/themes345" target="_blank" rel="noopener"><span class="no">02</span><span class="txt"><span class="nm" data-i18n="communityTitle">Community</span><span class="ds" data-i18n="communityDesc">Talk, ask and share with Xiaomi fans.</span></span><span class="go">→</span></a>
+        <a class="ch rv" data-cat="wallpapers" style="--i:3;--c:#ffd60a;grid-column:2/3;grid-row:2/3" href="https://t.me/themesXiaomia" target="_blank" rel="noopener"><span class="no">03</span><span class="txt"><span class="nm" data-i18n="wallpaperTitle">Wallpapers</span><span class="ds" data-i18n="wallpaperDesc">4K wallpapers and visual packs.</span></span><span class="go">→</span></a>
+        <a class="ch rv gbd" data-cat="themes" style="--i:4;--c:#7cf5c0;grid-column:1/3;grid-row:3/4" href="https://t.me/redmi3321/568" target="_blank" rel="noopener"><span class="no">04</span><span class="txt"><span class="nm" data-i18n="gboardTitle">Gboard Blur</span><span class="ds" data-i18n="gboardDesc">Frosted glass for your keyboard.</span></span><span class="ex kbd" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="go">→</span></a>
+      </div>
+      <div class="stats rv">
+        <span class="st"><b>4</b><i data-i18n="statCh">Channels</i></span>
+        <span class="st"><b>4</b><i data-i18n="statCat">Categories</i></span>
+        <span class="st"><b dir="ltr">3.1K+</b><i data-i18n="statMem">Members</i></span>
+      </div>
+    </section>
+    <section class="sec" id="updates">
+      <h2 class="rv" data-i18n="updatesTitle">Latest</h2><div class="sub rv"></div>
+      <a class="upd rv" href="https://t.me/redmi3321/568" target="_blank" rel="noopener"><span class="udot" aria-hidden="true"></span><span class="utx"><span class="uk" data-i18n="updKicker">Latest drop</span><span class="un" data-i18n="updName">Gboard Blur · GboardWu.apk</span><span class="um" data-i18n="updMeta">86.2 MB · Dec 5, 2026 · Telegram</span></span><span class="ugo" aria-hidden="true">&nearr;</span></a>
     </section>
     <section class="sec" id="faq">
       <h2 class="rv" data-i18n="faqTitle">FAQ</h2><div class="sub rv"></div>
@@ -471,6 +548,7 @@ html[dir="rtl"] .be:hover i{transform:scaleX(-1) translateX(3px)}
 <nav class="dock" aria-label="Sections"><i class="dp"></i>
   <button type="button" data-t="home" aria-label="Home"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg></button>
   <button type="button" data-t="channels" aria-label="Channels"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2.5"/><rect x="13" y="3" width="8" height="8" rx="2.5"/><rect x="3" y="13" width="8" height="8" rx="2.5"/><rect x="13" y="13" width="8" height="8" rx="2.5"/></svg></button>
+  <button type="button" data-t="updates" aria-label="Latest"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></button>
   <button type="button" data-t="contact" aria-label="Contact"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg></button>
   <button type="button" data-t="faq" aria-label="FAQ"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.6 2.6 0 1 1 3.6 2.4c-.7.4-1.1.9-1.1 1.7M12 17h.01"/></svg></button>
 </nav>
@@ -485,7 +563,7 @@ document.documentElement.classList.add('js');
       mq1:'Themes',mq2:'Wallpapers',mq3:'Updates',mq4:'Community',mq5:'4K',
       mq1b:'Themes',mq2b:'Wallpapers',mq3b:'Updates',mq4b:'Community',mq5b:'4K',
       channelsTitle:'Channels',contactTitle:'Contact',faqTitle:'FAQ',
-      mailKicker:'Ads · Ideas · Requests',bandDesc:'Ads, suggestions or requests — no forms, just email.',mailTitle:'Got an idea?',mailDesc:'Ads, suggestions or requests. Send them straight to our inbox.',gboardTitle:'Gboard Blur',gboardDesc:'Frosted-glass blur for your keyboard. One APK, a much cleaner look.',telegramTitle:'Telegram',telegramDesc:'Main updates and releases.',communityTitle:'Community',communityDesc:'Talk, ask and share with Xiaomi fans.',wallpaperTitle:'Wallpapers',wallpaperDesc:'4K wallpapers and visual packs.',whatsappTitle:'WhatsApp',whatsappDesc:'Fast alerts and quick notifications.',youtubeTitle:'YouTube',youtubeDesc:'Videos, reviews and theme showcases.',
+      mailKicker:'Ads · Ideas · Requests',bandDesc:'Ads, suggestions or requests — no forms, just email.',mailTitle:'Got an idea?',mailDesc:'Ads, suggestions or requests. Send them straight to our inbox.',searchPh:'Search channels',noRes:'No channels match that.',catAll:'All',catThemes:'Themes',catWallpapers:'Wallpapers',catUpdates:'Updates',catCommunity:'Community',updatesTitle:'Latest',updKicker:'Latest drop',updName:'Gboard Blur · GboardWu.apk',updMeta:'86.2 MB · Dec 5, 2026 · Telegram',statCh:'Channels',statCat:'Categories',statMem:'Members',gboardTitle:'Gboard Blur',gboardDesc:'Frosted-glass blur for your keyboard. One APK, a much cleaner look.',telegramTitle:'Telegram',telegramDesc:'Main updates and releases.',communityTitle:'Community',communityDesc:'Talk, ask and share with Xiaomi fans.',wallpaperTitle:'Wallpapers',wallpaperDesc:'4K wallpapers and visual packs.',whatsappTitle:'WhatsApp',whatsappDesc:'Fast alerts and quick notifications.',youtubeTitle:'YouTube',youtubeDesc:'Videos, reviews and theme showcases.',
       q1:'Is Xiaomi Studio official?',a1:'No. Xiaomi Studio is an independent fan and community hub.',q2:'Is it free to join?',a2:'Yes. The linked Telegram channels and posts are free to open and join.',q3:'Can I switch languages?',a3:'Yes. Use the language button at the top of the page.',footerBig:'Xiaomi Studio',footer:'Community made for Xiaomi fans.',backTop:'Back to top'
     },
     ar:{
@@ -495,7 +573,7 @@ document.documentElement.classList.add('js');
       mq1:'ثيمات',mq2:'خلفيات',mq3:'تحديثات',mq4:'مجتمع',mq5:'4K',
       mq1b:'ثيمات',mq2b:'خلفيات',mq3b:'تحديثات',mq4b:'مجتمع',mq5b:'4K',
       channelsTitle:'القنوات',contactTitle:'تواصل',faqTitle:'الأسئلة',
-      mailKicker:'إعلانات · أفكار · طلبات',bandDesc:'إعلانات، اقتراحات أو طلبات — من غير فورمات، إيميل وخلاص.',mailTitle:'عندك فكرة؟',mailDesc:'عندك إعلان أو اقتراح أو طلب؟ ابعتهولنا على الإيميل.',gboardTitle:'جيبورد بلور',gboardDesc:'تأثير زجاجي ضبابي لكيبوردك. ملف واحد ومظهر أنظف وأشيك.',telegramTitle:'تيليجرام',telegramDesc:'أهم التحديثات والإصدارات.',communityTitle:'المجتمع',communityDesc:'اسأل وشارك وتواصل مع محبي شاومي.',wallpaperTitle:'الخلفيات',wallpaperDesc:'خلفيات 4K وحزم بصرية.',whatsappTitle:'واتساب',whatsappDesc:'تنبيهات سريعة وإشعارات مباشرة.',youtubeTitle:'يوتيوب',youtubeDesc:'فيديوهات ومراجعات وعرض للثيمات.',
+      mailKicker:'إعلانات · أفكار · طلبات',bandDesc:'إعلانات، اقتراحات أو طلبات — من غير فورمات، إيميل وخلاص.',mailTitle:'عندك فكرة؟',mailDesc:'عندك إعلان أو اقتراح أو طلب؟ ابعتهولنا على الإيميل.',searchPh:'دوّر في القنوات',noRes:'مفيش قناة بالاسم ده.',catAll:'الكل',catThemes:'ثيمات',catWallpapers:'خلفيات',catUpdates:'تحديثات',catCommunity:'مجتمع',updatesTitle:'آخر التحديثات',updKicker:'أحدث إصدار',updName:'جيبورد بلور · GboardWu.apk',updMeta:'86.2 م.ب · 5 ديسمبر 2026 · تيليجرام',statCh:'قنوات',statCat:'تصنيفات',statMem:'عضو',gboardTitle:'جيبورد بلور',gboardDesc:'تأثير زجاجي ضبابي لكيبوردك. ملف واحد ومظهر أنظف وأشيك.',telegramTitle:'تيليجرام',telegramDesc:'أهم التحديثات والإصدارات.',communityTitle:'المجتمع',communityDesc:'اسأل وشارك وتواصل مع محبي شاومي.',wallpaperTitle:'الخلفيات',wallpaperDesc:'خلفيات 4K وحزم بصرية.',whatsappTitle:'واتساب',whatsappDesc:'تنبيهات سريعة وإشعارات مباشرة.',youtubeTitle:'يوتيوب',youtubeDesc:'فيديوهات ومراجعات وعرض للثيمات.',
       q1:'هل Xiaomi Studio موقع رسمي؟',a1:'لا. Xiaomi Studio منصة مستقلة لمحبي شاومي والمجتمع.',q2:'هل الانضمام مجاني؟',a2:'نعم. قنوات تيليجرام ومنشوراته المرتبطة مجانية للفتح والانضمام.',q3:'هل أستطيع تغيير اللغة؟',a3:'نعم. استخدم زر اللغة الموجود أعلى الصفحة.',footerBig:'Xiaomi Studio',footer:'مجتمع لمحبي شاومي.',backTop:'العودة للأعلى'
     }
   };
@@ -636,13 +714,34 @@ document.documentElement.classList.add('js');
 })();
 </script>
 <script>
-(()=>{const d=document.querySelector('.dock'),p=d.querySelector('.dp'),bs=[...d.querySelectorAll('button')],ids=['home','channels','contact','faq'];let cur=-1,t;
+(()=>{const d=document.querySelector('.dock'),p=d.querySelector('.dp'),bs=[...d.querySelectorAll('button')],ids=['home','channels','updates','contact','faq'];let cur=-1,t;
 const at=i=>{const b=bs[i];return {l:b.offsetLeft,w:b.offsetWidth}};
 const set=i=>{if(i===cur)return;const o=cur<0?i:cur;cur=i;bs.forEach((b,k)=>b.classList.toggle('on',k===i));const A=at(o),B=at(i);
  const l=Math.min(A.l,B.l),r=Math.max(A.l+A.w,B.l+B.w);p.style.transform='translateX('+l+'px)';p.style.width=(r-l)+'px';clearTimeout(t);t=setTimeout(()=>{p.style.transform='translateX('+B.l+'px)';p.style.width=B.w+'px'},140)};
 bs.forEach((b,i)=>b.addEventListener('click',()=>document.getElementById(ids[i]).scrollIntoView({behavior:'smooth'})));
 const f=()=>{let c=0;ids.forEach((id,i)=>{if(document.getElementById(id).getBoundingClientRect().top<innerHeight*.5)c=i});set(c)};
 addEventListener('scroll',()=>requestAnimationFrame(f),{passive:true});addEventListener('resize',()=>{cur=-1;f()});setTimeout(f,60);})();
+</script>
+<script>
+(()=>{
+const T={en:{ph:'Search channels'},ar:{ph:'دوّر في القنوات'}};
+const inp=document.getElementById('chSearch'),clr=document.getElementById('chClear'),list=document.querySelector('.list'),tiles=[...list.querySelectorAll('.ch')],cats=[...document.querySelectorAll('.cat')],nores=document.getElementById('chNoRes');
+let cat='all';
+const apply=()=>{const q=inp.value.trim().toLowerCase();let vis=0;
+ tiles.forEach(t=>{const ok=(cat==='all'||t.dataset.cat===cat)&&(!q||t.textContent.toLowerCase().includes(q));t.classList.toggle('hide',!ok);if(ok)vis++});
+ const filtered=q!==''||cat!=='all';list.classList.toggle('f',filtered);list.classList.toggle('one',vis===1);nores.hidden=vis>0;clr.hidden=!q};
+inp.addEventListener('input',apply);
+clr.addEventListener('click',()=>{inp.value='';apply();inp.focus()});
+cats.forEach(c=>c.addEventListener('click',()=>{cat=c.dataset.cat;cats.forEach(x=>x.classList.toggle('on',x===c));apply()}));
+const sync=()=>{inp.placeholder=document.documentElement.lang==='ar'?T.ar.ph:T.en.ph};
+new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});sync();
+const sb=document.getElementById('shareBtn');
+const ICO=sb.innerHTML,CHK='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 7"/></svg>';
+sb.addEventListener('click',async()=>{let done=false;
+ if(navigator.share){try{await navigator.share({title:'Xiaomi Studio',url:location.href});done=true}catch(e){if(e&&e.name==='AbortError')return}}
+ if(!done){try{await navigator.clipboard.writeText(location.href);done=true}catch(e){}}
+ if(done){sb.innerHTML=CHK;setTimeout(()=>{sb.innerHTML=ICO},1600)}});
+})();
 </script>
 </body>
 </html>
