@@ -120,6 +120,49 @@ html.js .rv{opacity:0;transform:translate3d(0,16px,0);transition:opacity .9s eas
 html.js .rv.in{opacity:1;transform:none}
 .chip:focus-visible,.btn:focus-visible,.ch:focus-visible,.fq:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
 @media(prefers-reduced-motion:reduce){.glow,h1 span{animation:none}html.js .rv{opacity:1;transform:none;transition:none}.ch::after,.ch.pressed{transition:none;animation:none}}
+
+/* ---- UI-moments-inspired motion (transform/opacity only) ---- */
+:root{--spring:cubic-bezier(.34,1.56,.64,1)}
+/* Dot Revolve: gold dot orbits the XS ring */
+.mono::before{content:"";position:absolute;inset:-6px;border-radius:50%;animation:revolve 6s linear infinite;will-change:transform}
+.mono i{position:absolute;inset:-6px;border-radius:50%;animation:revolve 6s linear infinite;will-change:transform}
+.mono i::before{content:"";position:absolute;top:-3px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--gold2);box-shadow:0 0 8px var(--gold)}
+@keyframes revolve{to{transform:rotate(360deg)}}
+.mono::before{display:none}
+/* Ripple Pad: slow rings expand behind the logo */
+.mono b{position:absolute;inset:0;border-radius:50%;border:1px solid var(--gold);opacity:0;pointer-events:none;animation:ring 4.8s cubic-bezier(.2,.6,.3,1) infinite;will-change:transform,opacity}
+.mono b:nth-of-type(2){animation-delay:1.6s}.mono b:nth-of-type(3){animation-delay:3.2s}
+@keyframes ring{0%{transform:scale(1);opacity:.5}100%{transform:scale(3.2);opacity:0}}
+/* Menu Morph / Stretch Toggle: springy header chips */
+.chip{transition:background .3s,border-color .3s,transform .5s var(--spring)}
+.chip:active{transform:scale(.88,.94)}
+#themeBtn svg{transition:transform .6s var(--spring)}
+#themeBtn.spin svg{animation:wobble .7s var(--spring)}
+@keyframes wobble{0%{transform:rotate(-70deg) scale(.4)}60%{transform:rotate(14deg) scale(1.15)}100%{transform:none}}
+/* Squash Play / Jelly Pad: buttons squash and spring back */
+.btn{transition:background .35s,color .35s,transform .5s var(--spring)}
+.btn:active{transform:scale(1.05,.9)}
+.btn-main{position:relative;overflow:hidden}
+.btn-main::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translate3d(-120%,0,0);animation:glint 6s ease-in-out 2s infinite}
+@keyframes glint{0%,70%{transform:translate3d(-120%,0,0)}100%{transform:translate3d(120%,0,0)}}
+/* Bookmark pop: FAQ plus pops with overshoot */
+.pl{transition:transform .55s var(--spring)}
+.fi.open .pl{transform:rotate(135deg)}
+/* Elastic String: the underline under section titles stretches in */
+html.js .sec .sub.rv{transform-origin:left;transform:scaleX(0);transition:transform .9s var(--spring) .2s,opacity .9s}
+html[dir="rtl"].js .sec .sub.rv{transform-origin:right}
+html.js .sec .sub.rv.in{transform:scaleX(1)}
+/* Odd arrows nudge like a magnet */
+.ch .go{animation:nudge 3.6s ease-in-out infinite}
+.ch:nth-child(2) .go{animation-delay:.3s}.ch:nth-child(3) .go{animation-delay:.6s}.ch:nth-child(4) .go{animation-delay:.9s}.ch:nth-child(5) .go{animation-delay:1.2s}
+@keyframes nudge{0%,60%,100%{translate:0 0}75%{translate:5px 0}88%{translate:-1px 0}}
+html[dir="rtl"] .ch .go{animation-name:nudge-rtl}
+@keyframes nudge-rtl{0%,60%,100%{translate:0 0}75%{translate:-5px 0}88%{translate:1px 0}}
+.ch:hover .go,.ch.pressed .go{animation:none}
+/* Ripple on tap */
+.tapdot{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;border:1px solid var(--gold2);pointer-events:none;z-index:0;animation:tapring .8s cubic-bezier(.2,.6,.3,1) forwards}
+@keyframes tapring{from{transform:scale(.4);opacity:.9}to{transform:scale(22);opacity:0}}
+@media(prefers-reduced-motion:reduce){.mono i,.mono b,.btn-main::after,.ch .go{animation:none}.mono b{display:none}html.js .sec .sub.rv{transform:none;transition:none}}
 </style>
 </head>
 <body>
@@ -134,7 +177,7 @@ html.js .rv.in{opacity:1;transform:none}
   </header>
   <main id="home">
     <section class="hero">
-      <div class="mono rv" style="--i:0">XS</div>
+      <div class="mono rv" style="--i:0">XS<b></b><b></b><b></b><i></i></div>
       <span class="eyebrow rv" style="--i:1" data-i18n="eyebrow">Xiaomi community</span>
       <h1 class="rv" style="--i:2"><span data-i18n="brand">Xiaomi Studio</span></h1>
       <div class="rule rv" style="--i:3"></div>
@@ -204,7 +247,7 @@ document.documentElement.classList.add('js');
   function applyTheme(){root.dataset.theme=theme;themeBtn.innerHTML=theme==='dark'?SUN:MOON;
     document.querySelector('meta[name=theme-color]').content=theme==='dark'?'#0e0d0b':'#f6f1e7';}
   langBtn.addEventListener('click',()=>{lang=lang==='en'?'ar':'en';localStorage.setItem('xiaomi-lang',lang);applyLanguage()});
-  themeBtn.addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';localStorage.setItem('xiaomi-theme',theme);applyTheme()});
+  themeBtn.addEventListener('click',()=>{themeBtn.classList.remove('spin');void themeBtn.offsetWidth;theme=theme==='dark'?'light':'dark';localStorage.setItem('xiaomi-theme',theme);applyTheme();themeBtn.classList.add('spin')});
   document.querySelectorAll('.fq').forEach(b=>b.addEventListener('click',()=>b.parentElement.classList.toggle('open')));
   const calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
   document.querySelectorAll('.ch').forEach(a=>{
@@ -217,6 +260,7 @@ document.documentElement.classList.add('js');
       const fx=document.createElement('span');
       fx.className='tapfx';
       a.appendChild(fx);
+      const r=a.getBoundingClientRect(),d=document.createElement('span');d.className='tapdot';d.style.left=(e.clientX-r.left)+'px';d.style.top=(e.clientY-r.top)+'px';a.appendChild(d);d.addEventListener('animationend',()=>d.remove());
       fx.addEventListener('animationend',()=>fx.remove());
       const href=a.getAttribute('href'),blank=a.target==='_blank';
       setTimeout(()=>{
