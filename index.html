@@ -391,6 +391,29 @@ html[data-theme="light"] .dock button.on{color:#ffd60a}
 .kbd i:nth-child(1){--k:0}.kbd i:nth-child(2){--k:1}.kbd i:nth-child(3){--k:2}.kbd i:nth-child(4){--k:3}.kbd i:nth-child(5){--k:4}.kbd i:nth-child(6){--k:5}
 @keyframes kblur{0%,100%{opacity:1}50%{opacity:.35}}
 @media(prefers-reduced-motion:reduce){.kbd i{animation:none}}
+/* contact: full-bleed band at the end of the page, not a card */
+.band{--bfg:#101014;--bcirc:#101014;--bcircfg:#ff6900;--benv:#ffd60a;position:relative;width:100vw;margin:44px calc(50% - 50vw) 0;padding:40px max(20px,calc((100% - 560px)/2)) 46px;background:linear-gradient(160deg,#ff6900,#ff9a3d 55%,#ffc24a);color:var(--bfg);overflow:hidden;isolation:isolate}
+html[data-theme="light"] .band{--bfg:#f6f4ee;--bcirc:#ff6900;--bcircfg:#101014;--benv:#ff6900;background:linear-gradient(160deg,#1b1b22,#101014 60%,#15151b)}
+.band::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(135deg,rgba(0,0,0,.06) 0 2px,transparent 2px 11px)}
+html[data-theme="light"] .band::before{background:repeating-linear-gradient(135deg,rgba(255,255,255,.07) 0 2px,transparent 2px 11px)}
+.bwm{position:absolute;z-index:-1;inset-inline-end:-16px;bottom:-62px;font-size:13rem;line-height:1;font-weight:900;color:transparent;-webkit-text-stroke:2px var(--bfg);opacity:.14;pointer-events:none}
+.bk{display:flex;align-items:center;gap:10px;margin:0;font-size:.66rem;font-weight:900;letter-spacing:.2em;text-transform:uppercase;opacity:.82}
+.envwrap{flex:none;width:36px;height:36px;border-radius:12px;background:var(--benv);display:grid;place-items:center;animation:kenv 4.6s ease-in-out infinite;will-change:transform}
+.fl{transform-origin:24px 16px;animation:kflap 4.6s ease-in-out infinite}
+@keyframes kenv{0%,70%,100%{transform:none}76%{transform:translateY(-5px) rotate(-6deg)}84%{transform:translateY(0) rotate(4deg)}92%{transform:rotate(-2deg)}}
+@keyframes kflap{0%,70%,100%{transform:scaleY(1)}78%{transform:scaleY(-.5)}90%{transform:scaleY(1)}}
+.be{display:inline-flex;align-items:center;gap:12px;margin-top:18px;color:var(--bfg);text-decoration:none;font-weight:900;font-size:clamp(.92rem,5.2vw,1.5rem);letter-spacing:-.03em;line-height:1.1;transition:transform .4s var(--spring)}
+.bet{direction:ltr;unicode-bidi:isolate;white-space:nowrap;border-bottom:3px solid currentColor;padding-bottom:5px}
+.be i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--bcirc);color:var(--bcircfg);display:grid;place-items:center;font-size:.9rem;font-style:normal;transition:transform .45s var(--spring)}
+.be:hover{transform:translateY(-2px)}
+.be:hover i{transform:translateX(3px)}
+html[dir="rtl"] .be:hover i{transform:scaleX(-1) translateX(3px)}
+.bd{margin:16px 0 0;font-size:.88rem;font-weight:700;opacity:.8;max-width:34ch;line-height:1.45}
+.ctag{background:var(--gold);color:var(--bg);font-weight:900;letter-spacing:0;padding:0 13px;display:inline-flex;align-items:center;gap:6px}
+.ctag svg{display:none}
+@media (max-width:380px){.ctag{padding:0 10px}.ctag svg{display:block}.ctag [data-i18n]{display:none}}
+.ctag:hover{background:var(--gold)}
+@media(prefers-reduced-motion:reduce){.envwrap,.fl{animation:none}}
 </style>
 </head>
 <body>
@@ -399,6 +422,7 @@ html[data-theme="light"] .dock button.on{color:#ffd60a}
   <header class="top">
     <a class="brand" href="#home"><span class="bf" data-i18n="brand">Xiaomi Studio</span><span class="bs" aria-hidden="true">XS</span></a>
     <div class="acts">
+      <a class="chip ctag" href="#contact" aria-label="Contact"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg><span data-i18n="contactTitle">Contact</span></a>
       <button class="chip" type="button" id="themeBtn" aria-label="Toggle theme"></button>
       <button class="chip" type="button" id="langBtn" aria-label="Language"><i class="lk"></i><b>EN</b><b>ع</b></button>
     </div>
@@ -433,6 +457,12 @@ html[data-theme="light"] .dock button.on{color:#ffd60a}
       </div>
     </section>
   </main>
+  <section class="band" id="contact">
+    <b class="bwm" aria-hidden="true">@</b>
+    <p class="bk rv"><span class="envwrap"><svg viewBox="0 0 48 48" width="26" height="26" aria-hidden="true"><rect x="5" y="11" width="38" height="27" rx="7" fill="#101014"/><path class="fl" d="M8 16l16 12 16-12" fill="none" stroke="#ff6900" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-i18n="mailKicker">Ads · Ideas · Requests</span></p>
+    <a class="be rv" href="mailto:xiaomistudio087@gmail.com"><span class="bet">xiaomistudio087@gmail.com</span><i aria-hidden="true">↗</i></a>
+    <p class="bd rv" data-i18n="bandDesc">Ads, suggestions or requests — no forms, just email.</p>
+  </section>
   <footer class="foot rv">
     <big data-i18n="footerBig">Xiaomi Studio</big>
     <div><span data-i18n="footer">Community made for Xiaomi fans.</span> · <a href="#home" data-i18n="backTop">Back to top</a></div>
@@ -441,6 +471,7 @@ html[data-theme="light"] .dock button.on{color:#ffd60a}
 <nav class="dock" aria-label="Sections"><i class="dp"></i>
   <button type="button" data-t="home" aria-label="Home"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg></button>
   <button type="button" data-t="channels" aria-label="Channels"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2.5"/><rect x="13" y="3" width="8" height="8" rx="2.5"/><rect x="3" y="13" width="8" height="8" rx="2.5"/><rect x="13" y="13" width="8" height="8" rx="2.5"/></svg></button>
+  <button type="button" data-t="contact" aria-label="Contact"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg></button>
   <button type="button" data-t="faq" aria-label="FAQ"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.6 2.6 0 1 1 3.6 2.4c-.7.4-1.1.9-1.1 1.7M12 17h.01"/></svg></button>
 </nav>
 <script>
@@ -453,8 +484,8 @@ document.documentElement.classList.add('js');
       join:'Join Telegram ↗',explore:'Explore channels',
       mq1:'Themes',mq2:'Wallpapers',mq3:'Updates',mq4:'Community',mq5:'4K',
       mq1b:'Themes',mq2b:'Wallpapers',mq3b:'Updates',mq4b:'Community',mq5b:'4K',
-      channelsTitle:'Channels',faqTitle:'FAQ',
-      gboardTitle:'Gboard Blur',gboardDesc:'Frosted-glass blur for your keyboard. One APK, a much cleaner look.',telegramTitle:'Telegram',telegramDesc:'Main updates and releases.',communityTitle:'Community',communityDesc:'Talk, ask and share with Xiaomi fans.',wallpaperTitle:'Wallpapers',wallpaperDesc:'4K wallpapers and visual packs.',whatsappTitle:'WhatsApp',whatsappDesc:'Fast alerts and quick notifications.',youtubeTitle:'YouTube',youtubeDesc:'Videos, reviews and theme showcases.',
+      channelsTitle:'Channels',contactTitle:'Contact',faqTitle:'FAQ',
+      mailKicker:'Ads · Ideas · Requests',bandDesc:'Ads, suggestions or requests — no forms, just email.',mailTitle:'Got an idea?',mailDesc:'Ads, suggestions or requests. Send them straight to our inbox.',gboardTitle:'Gboard Blur',gboardDesc:'Frosted-glass blur for your keyboard. One APK, a much cleaner look.',telegramTitle:'Telegram',telegramDesc:'Main updates and releases.',communityTitle:'Community',communityDesc:'Talk, ask and share with Xiaomi fans.',wallpaperTitle:'Wallpapers',wallpaperDesc:'4K wallpapers and visual packs.',whatsappTitle:'WhatsApp',whatsappDesc:'Fast alerts and quick notifications.',youtubeTitle:'YouTube',youtubeDesc:'Videos, reviews and theme showcases.',
       q1:'Is Xiaomi Studio official?',a1:'No. Xiaomi Studio is an independent fan and community hub.',q2:'Is it free to join?',a2:'Yes. The linked Telegram channels and posts are free to open and join.',q3:'Can I switch languages?',a3:'Yes. Use the language button at the top of the page.',footerBig:'Xiaomi Studio',footer:'Community made for Xiaomi fans.',backTop:'Back to top'
     },
     ar:{
@@ -463,8 +494,8 @@ document.documentElement.classList.add('js');
       join:'↗ انضم إلى تيليجرام',explore:'استكشف القنوات',
       mq1:'ثيمات',mq2:'خلفيات',mq3:'تحديثات',mq4:'مجتمع',mq5:'4K',
       mq1b:'ثيمات',mq2b:'خلفيات',mq3b:'تحديثات',mq4b:'مجتمع',mq5b:'4K',
-      channelsTitle:'القنوات',faqTitle:'الأسئلة',
-      gboardTitle:'جيبورد بلور',gboardDesc:'تأثير زجاجي ضبابي لكيبوردك. ملف واحد ومظهر أنظف وأشيك.',telegramTitle:'تيليجرام',telegramDesc:'أهم التحديثات والإصدارات.',communityTitle:'المجتمع',communityDesc:'اسأل وشارك وتواصل مع محبي شاومي.',wallpaperTitle:'الخلفيات',wallpaperDesc:'خلفيات 4K وحزم بصرية.',whatsappTitle:'واتساب',whatsappDesc:'تنبيهات سريعة وإشعارات مباشرة.',youtubeTitle:'يوتيوب',youtubeDesc:'فيديوهات ومراجعات وعرض للثيمات.',
+      channelsTitle:'القنوات',contactTitle:'تواصل',faqTitle:'الأسئلة',
+      mailKicker:'إعلانات · أفكار · طلبات',bandDesc:'إعلانات، اقتراحات أو طلبات — من غير فورمات، إيميل وخلاص.',mailTitle:'عندك فكرة؟',mailDesc:'عندك إعلان أو اقتراح أو طلب؟ ابعتهولنا على الإيميل.',gboardTitle:'جيبورد بلور',gboardDesc:'تأثير زجاجي ضبابي لكيبوردك. ملف واحد ومظهر أنظف وأشيك.',telegramTitle:'تيليجرام',telegramDesc:'أهم التحديثات والإصدارات.',communityTitle:'المجتمع',communityDesc:'اسأل وشارك وتواصل مع محبي شاومي.',wallpaperTitle:'الخلفيات',wallpaperDesc:'خلفيات 4K وحزم بصرية.',whatsappTitle:'واتساب',whatsappDesc:'تنبيهات سريعة وإشعارات مباشرة.',youtubeTitle:'يوتيوب',youtubeDesc:'فيديوهات ومراجعات وعرض للثيمات.',
       q1:'هل Xiaomi Studio موقع رسمي؟',a1:'لا. Xiaomi Studio منصة مستقلة لمحبي شاومي والمجتمع.',q2:'هل الانضمام مجاني؟',a2:'نعم. قنوات تيليجرام ومنشوراته المرتبطة مجانية للفتح والانضمام.',q3:'هل أستطيع تغيير اللغة؟',a3:'نعم. استخدم زر اللغة الموجود أعلى الصفحة.',footerBig:'Xiaomi Studio',footer:'مجتمع لمحبي شاومي.',backTop:'العودة للأعلى'
     }
   };
@@ -605,7 +636,7 @@ document.documentElement.classList.add('js');
 })();
 </script>
 <script>
-(()=>{const d=document.querySelector('.dock'),p=d.querySelector('.dp'),bs=[...d.querySelectorAll('button')],ids=['home','channels','faq'];let cur=-1,t;
+(()=>{const d=document.querySelector('.dock'),p=d.querySelector('.dp'),bs=[...d.querySelectorAll('button')],ids=['home','channels','contact','faq'];let cur=-1,t;
 const at=i=>{const b=bs[i];return {l:b.offsetLeft,w:b.offsetWidth}};
 const set=i=>{if(i===cur)return;const o=cur<0?i:cur;cur=i;bs.forEach((b,k)=>b.classList.toggle('on',k===i));const A=at(o),B=at(i);
  const l=Math.min(A.l,B.l),r=Math.max(A.l+A.w,B.l+B.w);p.style.transform='translateX('+l+'px)';p.style.width=(r-l)+'px';clearTimeout(t);t=setTimeout(()=>{p.style.transform='translateX('+B.l+'px)';p.style.width=B.w+'px'},140)};
