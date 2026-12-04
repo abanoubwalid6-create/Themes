@@ -163,24 +163,146 @@ html[dir="rtl"] .ch .go{animation-name:nudge-rtl}
 .tapdot{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;border:1px solid var(--gold2);pointer-events:none;z-index:0;animation:tapring .8s cubic-bezier(.2,.6,.3,1) forwards}
 @keyframes tapring{from{transform:scale(.4);opacity:.9}to{transform:scale(22);opacity:0}}
 @media(prefers-reduced-motion:reduce){.mono i,.mono b,.btn-main::after,.ch .go{animation:none}.mono b{display:none}html.js .sec .sub.rv{transform:none;transition:none}}
+
+/* ===== UI-moments motion applied to real elements ===== */
+@keyframes kspin{to{transform:rotate(360deg)}}
+/* 01 Bars Fade: live equalizer by the eyebrow */
+.eyer{display:flex;gap:9px;align-items:center;justify-content:center;margin-bottom:12px}
+.eyer .eyebrow{margin:0}
+.eq{display:flex;gap:2px;align-items:center;height:10px}
+.eq b{width:2px;height:10px;border-radius:2px;background:var(--gold);animation:keq 1.2s infinite;animation-delay:calc(var(--n,0)*-.4s)}
+.eq b:nth-child(2){--n:1}.eq b:nth-child(3){--n:2}
+@keyframes keq{0%,100%{opacity:1;transform:scaleY(1)}50%{opacity:.25;transform:scaleY(.4)}}
+/* 08 Merge Drops: a second glow drifts into the first */
+.glow2{position:fixed;z-index:-1;pointer-events:none;width:70vmax;height:70vmax;bottom:-42vmax;inset-inline-start:-32vmax;border-radius:50%;background:radial-gradient(circle,rgba(201,169,107,.11),transparent 62%);will-change:transform;animation:kdrift 12s ease-in-out infinite alternate}
+html[data-theme="light"] .glow2{background:radial-gradient(circle,rgba(190,150,70,.14),transparent 62%)}
+@keyframes kdrift{to{transform:translate3d(48vmax,-46vmax,0) scale(1.12)}}
+/* 16 Depth Stack: hero layers drift at different speeds on scroll */
+@supports (animation-timeline:scroll()){
+  .hero .mono,.hero h1,.hero>p,.hero .cta{animation:kpar linear both;animation-timeline:scroll(root block);animation-range:0 520px}
+  .hero .mono{--py:-46px}.hero h1{--py:-28px}.hero>p{--py:-16px}.hero .cta{--py:-6px}
+  @keyframes kpar{to{translate:0 var(--py)}}
+}
+/* 28 Rubber Search: header collapses to a coin on scroll */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.brand{position:relative;display:flex;align-items:center;height:34px;max-width:230px;overflow:hidden;white-space:nowrap;transition:max-width .75s cubic-bezier(.34,1.56,.64,1)}
+.bf{transition:opacity .3s,transform .5s var(--spring);transform-origin:left center}
+html[dir="rtl"] .bf{transform-origin:right center}
+.bs{position:absolute;inset-inline-start:0;top:0;width:34px;height:34px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;font-size:.78rem;letter-spacing:.04em;color:var(--gold);opacity:0;transform:scale(.4);transition:opacity .3s .15s,transform .6s var(--spring) .1s}
+.top.sm .brand{max-width:34px}.top.sm .bf{opacity:0;transform:scaleX(.2)}.top.sm .bs{opacity:1;transform:none}
+/* 07 Stretch Toggle: language chip */
+#langBtn{position:relative;width:76px;padding:0;direction:ltr;display:flex;align-items:center;overflow:hidden}
+#langBtn b{flex:1;font-weight:500;font-size:.72rem;position:relative;z-index:1;transition:color .3s}
+#langBtn .lk{position:absolute;left:3px;top:3px;bottom:3px;width:calc(50% - 3px);transition:transform .55s var(--spring)}
+#langBtn .lk::after{content:"";position:absolute;inset:0;border-radius:99px;background:var(--gold);transform-origin:left center}
+#langBtn.st .lk::after{animation:kstr .55s ease}
+#langBtn[data-l="ar"] .lk{transform:translateX(100%)}
+#langBtn[data-l="en"] b:nth-of-type(1),#langBtn[data-l="ar"] b:nth-of-type(2){color:var(--bg)}
+#langBtn[data-l="en"] b:nth-of-type(2),#langBtn[data-l="ar"] b:nth-of-type(1){color:var(--gold2)}
+@keyframes kstr{0%,100%{transform:scaleX(1)}40%{transform:scaleX(1.7)}}
+/* 25 Rocker + 31 Eclipse + 02 Bloom + 24 Ink: theme chip */
+.chip:active{transform:perspective(120px) rotateY(14deg) scale(.92)}
+#themeBtn.spin svg{animation:kecl .8s cubic-bezier(.5,0,.2,1)}
+@keyframes kecl{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-old(root){z-index:1}::view-transition-new(root){z-index:2}
+.bl{position:fixed;width:0;height:0;pointer-events:none;z-index:60}
+.bl i{position:absolute;left:-3px;top:-8px;width:6px;height:16px;border-radius:50% 50% 40% 40%;background:var(--gold);rotate:var(--r);animation:kbp .8s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes kbp{0%{transform:translateY(0) scale(.2);opacity:1}60%{opacity:1}100%{transform:translateY(-34px) scale(1.1);opacity:0}}
+/* 18 Elastic String: hero divider */
+svg.rule{display:block;width:120px;height:14px;background:none;margin:14px auto;overflow:visible}
+/* 09 Paper Plane (CTA) + 13 Jelly Pad (Explore) */
+.plane{position:fixed;z-index:60;pointer-events:none;color:var(--gold);width:22px;height:22px;margin:-11px;animation:kfly .85s cubic-bezier(.4,0,.2,1) forwards}
+.plane svg{width:100%;height:100%}
+@keyframes kfly{0%{transform:translate(-30px,18px) rotate(10deg) scale(.6);opacity:0}25%{transform:translate(0,0) rotate(0) scale(1);opacity:1}100%{transform:translate(110px,-90px) rotate(-8deg) scale(.7);opacity:0}}
+.btn-main.sent{transform:scale(1.04,.92)}
+.btn.jelly{animation:kjly .75s ease}
+@keyframes kjly{0%{transform:none}15%{transform:translateY(-8px) scale(.96,1.06)}35%{transform:scale(1.14,.82)}50%{transform:scale(.95,1.06)}65%{transform:none}80%{transform:scale(1.04,.97)}100%{transform:none}}
+/* 34 Flip Coin: logo */
+.mono{cursor:pointer}
+.mono.flip{animation:kflip .9s ease-in-out}
+@keyframes kflip{0%{transform:perspective(300px) translateY(0) rotateY(0)}45%{transform:perspective(300px) translateY(-18px) rotateY(180deg)}100%{transform:perspective(300px) translateY(0) rotateY(360deg)}}
+/* 11 Domino Row: channel rows topple upright in order */
+html.js .ch.rv{transform-origin:50% 100%;transform:perspective(700px) rotateX(78deg);transition:opacity .6s ease,transform 1s cubic-bezier(.34,1.56,.64,1);transition-delay:calc(var(--i,0)*110ms)}
+html.js .ch.rv.in{transform:none}
+/* 04 Card Fan: FAQ cards fan out of a stack */
+html.js .fi.rv{transform-origin:50% 160%;transform:translateY(-22px) rotate(calc((var(--i) - 2)*-5deg)) scale(.97);transition:opacity .7s ease,transform .9s cubic-bezier(.34,1.56,.64,1);transition-delay:calc(var(--i,0)*110ms)}
+html.js .fi.rv.in{transform:none}
+/* 17 Menu Morph: FAQ plus becomes a cross with a wobble */
+.pl{position:relative;width:16px;height:16px;font-size:0;flex:none;transition:transform .55s var(--spring)}
+.pl::before,.pl::after{content:"";position:absolute;background:var(--gold);border-radius:2px}
+.pl::before{left:0;right:0;top:7px;height:2px}.pl::after{top:0;bottom:0;left:7px;width:2px}
+.fi.open .pl{transform:rotate(45deg)}
+.fi.open .fq{animation:kwob .6s var(--spring)}
+@keyframes kwob{0%{transform:none}30%{transform:rotate(-1.2deg)}60%{transform:rotate(.8deg)}100%{transform:none}}
+/* 29 Odometer: channel numbers roll in */
+.no .win{display:block;height:1.4em;overflow:hidden}
+.no .col{display:block;transition:transform .9s cubic-bezier(.5,0,.2,1);transition-delay:calc(var(--i,0)*120ms + 350ms)}
+.no .col i{display:block;height:1.4em;line-height:1.4em;font-style:normal}
+.ch.in .no .col,html:not(.js) .no .col{transform:translateY(-1.4em)}
+.no{transition:translate .4s var(--spring)}
+/* 21 Download Ring: arrow becomes a loader, then a tick, then the link opens */
+.go{position:relative;display:inline-block;width:1.4em;text-align:center}
+.go::before{content:"";position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--gold);opacity:0}
+.go::after{content:"\2713";position:absolute;inset:0;display:grid;place-items:center;opacity:0;font-size:1rem;scale:.4}
+html[dir="rtl"] .go::after{transform:scaleX(-1)}
+.go.busy{color:transparent}
+.go.busy::before{animation:kringop .64s forwards,kspin .5s linear infinite}
+.go.busy::after{animation:kckop .64s forwards}
+@keyframes kringop{0%{opacity:0}10%,50%{opacity:1}60%,100%{opacity:0}}
+@keyframes kckop{0%,45%{opacity:0;scale:.4}65%{opacity:1;scale:1.25}80%,100%{opacity:1;scale:1}}
+/* 23 Bell + 26 Scrub Wave on rows */
+.ex{display:flex;align-items:center;color:var(--gold);margin-inline-end:2px}
+.bellic{transform-origin:50% 8%;animation:kbell 5s ease-in-out infinite}
+@keyframes kbell{0%,14%,100%{rotate:0deg}2%{rotate:-24deg}4.5%{rotate:20deg}7%{rotate:-14deg}9.5%{rotate:8deg}12%{rotate:-3deg}}
+.wavex{gap:2px;height:16px}
+.wavex i{width:2px;height:16px;border-radius:2px;background:var(--gold);transform-origin:center;animation:ksw 1.7s ease-in-out infinite;animation-delay:calc(var(--j)*-.22s)}
+@keyframes ksw{0%,100%{transform:scaleY(.22)}50%{transform:scaleY(1)}}
+/* 05 Gooey Tab Bar: one highlight blob slides and stretches between rows */
+.list{position:relative}
+.gb{position:absolute;left:0;right:0;top:0;height:50px;background:linear-gradient(90deg,rgba(201,169,107,.16),transparent 80%);opacity:0;pointer-events:none;z-index:0;transition:transform .55s var(--spring),height .4s var(--spring),opacity .3s;border-radius:2px}
+html[dir="rtl"] .gb{background:linear-gradient(270deg,rgba(201,169,107,.16),transparent 80%)}
+.list .ch{z-index:1}
+/* 30 Tide + 10 Detent Dial + 35 Radial Menu + 27 Squash: floating menu */
+.fab{position:fixed;inset-inline-end:16px;bottom:16px;width:62px;height:62px;z-index:40;opacity:0;transform:scale(.4);pointer-events:none;transition:opacity .35s,transform .6s var(--spring)}
+.fab.show{opacity:1;transform:none;pointer-events:auto}
+.fab .tk{position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(var(--gold) 0 2deg,transparent 2deg 30deg);-webkit-mask:radial-gradient(circle,transparent 28px,#000 29px);mask:radial-gradient(circle,transparent 28px,#000 29px);opacity:.55}
+.fab .pd{position:absolute;inset:0;transition:transform .45s var(--spring)}
+.fab .pd::before{content:"";position:absolute;left:50%;top:-1px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--gold2);box-shadow:0 0 8px var(--gold)}
+.fb{position:absolute;inset:5px;border-radius:50%;overflow:hidden;border:1px solid var(--gold);background:var(--surface);transform-origin:50% 100%;transition:transform .5s var(--spring)}
+.fb:active{transform:scale(1.2,.78)}
+.fb .lq{position:absolute;inset:0;transition:transform .35s ease-out;transform:translateY(100%)}
+.fb .lq i{position:absolute;left:-30%;top:-8%;width:160%;height:160%;border-radius:42%;background:var(--gold);opacity:.55;animation:kspin 6s linear infinite}
+.fb .lq i+i{background:var(--gold2);opacity:.3;animation-duration:9s;animation-direction:reverse}
+.fb .tx{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:.8rem;color:var(--text);text-shadow:0 0 4px var(--bg),0 0 8px var(--bg);transition:rotate .5s var(--spring)}
+.fab.open .tx{rotate:45deg}
+.fab.open .tx::after{content:"+";position:absolute;font-size:1.5rem;font-weight:400;background:var(--surface);width:100%;height:100%;display:grid;place-items:center;border-radius:50%}
+.fab .it{position:absolute;left:16px;top:16px;width:30px;height:30px;margin:0;border-radius:50%;border:1px solid var(--gold);background:var(--surface);color:var(--gold2);display:grid;place-items:center;font-size:.58rem;letter-spacing:.04em;opacity:0;transform:translate(0,0) scale(.3);pointer-events:none;transition:transform .55s var(--spring),opacity .25s;transition-delay:calc(var(--k)*40ms)}
+.fab.open .it{opacity:1;transform:translate(var(--x),var(--y)) scale(1);pointer-events:auto}
+/* 12 Pebble Rating + 20 Worm Dots: section dots */
+.navd{position:fixed;inset-inline-start:5px;top:50%;margin-top:-30px;width:14px;height:60px;z-index:30}
+.navd button{position:absolute;left:50%;border-radius:50%;background:var(--line2);border:1px solid var(--line);transition:background .35s,transform .45s var(--spring);width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);top:var(--y)}
+.navd button.on{background:var(--gold);border-color:var(--gold);transform:scale(1.25)}
+.navd .wm{position:absolute;left:50%;width:6px;margin-left:-3px;border-radius:99px;background:var(--gold);opacity:.55;transition:top .4s var(--spring),height .22s ease;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.eq b,.glow2,.bellic,.wavex i,.fb .lq i{animation:none}.no .col{transition:none;transform:translateY(-1.4em)}html.js .ch.rv,html.js .fi.rv{transform:none}}
 </style>
 </head>
 <body>
-<div class="glow" aria-hidden="true"></div>
+<div class="glow" aria-hidden="true"></div><div class="glow2" aria-hidden="true"></div>
 <div class="wrap">
   <header class="top">
-    <a class="brand" href="#home" data-i18n="brand">Xiaomi Studio</a>
+    <a class="brand" href="#home"><span class="bf" data-i18n="brand">Xiaomi Studio</span><span class="bs" aria-hidden="true">XS</span></a>
     <div class="acts">
       <button class="chip" type="button" id="themeBtn" aria-label="Toggle theme"></button>
-      <button class="chip" type="button" id="langBtn">العربية</button>
+      <button class="chip" type="button" id="langBtn" aria-label="Language"><i class="lk"></i><b>EN</b><b>ع</b></button>
     </div>
   </header>
   <main id="home">
     <section class="hero">
       <div class="mono rv" style="--i:0">XS<b></b><b></b><b></b><i></i></div>
-      <span class="eyebrow rv" style="--i:1" data-i18n="eyebrow">Xiaomi community</span>
+      <div class="eyer rv" style="--i:1"><i class="eq"><b></b><b></b><b></b></i><span class="eyebrow" data-i18n="eyebrow">Xiaomi community</span></div>
       <h1 class="rv" style="--i:2"><span data-i18n="brand">Xiaomi Studio</span></h1>
-      <div class="rule rv" style="--i:3"></div>
+      <svg class="rule rv" style="--i:3" viewBox="0 0 120 14" width="120" height="14" aria-hidden="true"><path fill="none" stroke="var(--gold)" stroke-width="1.4" stroke-linecap="round" d="M36 7 Q60 7 84 7"><animate attributeName="d" dur="5s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.05;.12;.2;.28;1" keySplines=".4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1" values="M36 7 Q60 7 84 7;M36 7 Q60 -2 84 7;M36 7 Q60 16 84 7;M36 7 Q60 4 84 7;M36 7 Q60 7 84 7;M36 7 Q60 7 84 7"/></path></svg>
       <p class="rv" style="--i:3" data-i18n="heroText">Themes, wallpapers and updates for Xiaomi fans — all our channels in one place.</p>
       <div class="cta rv" style="--i:4">
         <a class="btn btn-main" href="https://t.me/redmi3321" target="_blank" rel="noopener" data-i18n="join">Join Telegram ↗</a>
@@ -193,16 +315,16 @@ html[dir="rtl"] .ch .go{animation-name:nudge-rtl}
         <a class="ch rv" style="--i:1" href="https://t.me/redmi3321" target="_blank" rel="noopener"><span class="no">01</span><span class="txt"><span class="nm" data-i18n="telegramTitle">Telegram</span><span class="ds" data-i18n="telegramDesc">Main updates and releases.</span></span><span class="go">→</span></a>
         <a class="ch rv" style="--i:2" href="https://t.me/themes345" target="_blank" rel="noopener"><span class="no">02</span><span class="txt"><span class="nm" data-i18n="communityTitle">Community</span><span class="ds" data-i18n="communityDesc">Talk, ask and share with Xiaomi fans.</span></span><span class="go">→</span></a>
         <a class="ch rv" style="--i:3" href="https://t.me/themesXiaomia" target="_blank" rel="noopener"><span class="no">03</span><span class="txt"><span class="nm" data-i18n="wallpaperTitle">Wallpapers</span><span class="ds" data-i18n="wallpaperDesc">4K wallpapers and visual packs.</span></span><span class="go">→</span></a>
-        <a class="ch rv" style="--i:4" href="https://whatsapp.com/channel/0029VbC2xVaD8SE4mfwh1H2H" target="_blank" rel="noopener"><span class="no">04</span><span class="txt"><span class="nm" data-i18n="whatsappTitle">WhatsApp</span><span class="ds" data-i18n="whatsappDesc">Fast alerts and quick notifications.</span></span><span class="go">→</span></a>
-        <a class="ch rv" style="--i:5" href="https://youtube.com/@xiaomi.studio" target="_blank" rel="noopener"><span class="no">05</span><span class="txt"><span class="nm" data-i18n="youtubeTitle">YouTube</span><span class="ds" data-i18n="youtubeDesc">Videos, reviews and theme showcases.</span></span><span class="go">→</span></a>
+        <a class="ch rv" style="--i:4" href="https://whatsapp.com/channel/0029VbC2xVaD8SE4mfwh1H2H" target="_blank" rel="noopener"><span class="no">04</span><span class="txt"><span class="nm" data-i18n="whatsappTitle">WhatsApp</span><span class="ds" data-i18n="whatsappDesc">Fast alerts and quick notifications.</span></span><span class="ex"><svg class="bellic" viewBox="0 0 24 24" width="18" height="18"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><span class="go">→</span></a>
+        <a class="ch rv" style="--i:5" href="https://youtube.com/@xiaomi.studio" target="_blank" rel="noopener"><span class="no">05</span><span class="txt"><span class="nm" data-i18n="youtubeTitle">YouTube</span><span class="ds" data-i18n="youtubeDesc">Videos, reviews and theme showcases.</span></span><span class="ex wavex"><i style="--j:0"></i><i style="--j:1"></i><i style="--j:2"></i><i style="--j:3"></i><i style="--j:4"></i></span><span class="go">→</span></a>
       </div>
     </section>
     <section class="sec" id="faq">
       <h2 class="rv" data-i18n="faqTitle">FAQ</h2><div class="sub rv"></div>
       <div class="faq">
-        <div class="fi rv" style="--i:1"><button class="fq" type="button"><span data-i18n="q1">Is Xiaomi Studio official?</span><span class="pl">+</span></button><div class="fa"><div data-i18n="a1"></div></div></div>
-        <div class="fi rv" style="--i:2"><button class="fq" type="button"><span data-i18n="q2">Is it free to join?</span><span class="pl">+</span></button><div class="fa"><div data-i18n="a2"></div></div></div>
-        <div class="fi rv" style="--i:3"><button class="fq" type="button"><span data-i18n="q3">Can I switch languages?</span><span class="pl">+</span></button><div class="fa"><div data-i18n="a3"></div></div></div>
+        <div class="fi rv" style="--i:1"><button class="fq" type="button"><span data-i18n="q1">Is Xiaomi Studio official?</span><span class="pl"></span></button><div class="fa"><div data-i18n="a1"></div></div></div>
+        <div class="fi rv" style="--i:2"><button class="fq" type="button"><span data-i18n="q2">Is it free to join?</span><span class="pl"></span></button><div class="fa"><div data-i18n="a2"></div></div></div>
+        <div class="fi rv" style="--i:3"><button class="fq" type="button"><span data-i18n="q3">Can I switch languages?</span><span class="pl"></span></button><div class="fa"><div data-i18n="a3"></div></div></div>
       </div>
     </section>
   </main>
@@ -243,11 +365,23 @@ document.documentElement.classList.add('js');
   const MOON='<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.6 14.4A8.6 8.6 0 0 1 9.6 3.4a8.6 8.6 0 1 0 11 11z"/></svg>';
   function applyLanguage(){const t=translations[lang];root.lang=lang;root.dir=lang==='ar'?'rtl':'ltr';
     document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(t[k])el.textContent=t[k]});
-    langBtn.textContent=lang==='ar'?'English':'العربية';}
+    langBtn.dataset.l=lang;}
   function applyTheme(){root.dataset.theme=theme;themeBtn.innerHTML=theme==='dark'?SUN:MOON;
     document.querySelector('meta[name=theme-color]').content=theme==='dark'?'#0e0d0b':'#f6f1e7';}
-  langBtn.addEventListener('click',()=>{lang=lang==='en'?'ar':'en';localStorage.setItem('xiaomi-lang',lang);applyLanguage()});
-  themeBtn.addEventListener('click',()=>{themeBtn.classList.remove('spin');void themeBtn.offsetWidth;theme=theme==='dark'?'light':'dark';localStorage.setItem('xiaomi-theme',theme);applyTheme();themeBtn.classList.add('spin')});
+  langBtn.addEventListener('click',()=>{langBtn.classList.remove('st');void langBtn.offsetWidth;langBtn.classList.add('st');lang=lang==='en'?'ar':'en';localStorage.setItem('xiaomi-lang',lang);applyLanguage()});
+  function flipTheme(){theme=theme==='dark'?'light':'dark';localStorage.setItem('xiaomi-theme',theme);applyTheme()}
+  function bloom(el){const r=el.getBoundingClientRect(),b=document.createElement('div');b.className='bl';b.style.left=(r.left+r.width/2)+'px';b.style.top=(r.top+r.height/2)+'px';
+    for(let i=0;i<6;i++){const p=document.createElement('i');p.style.setProperty('--r',(i*60)+'deg');b.appendChild(p)}
+    document.body.appendChild(b);setTimeout(()=>b.remove(),900)}
+  themeBtn.addEventListener('click',()=>{
+    const r=themeBtn.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+    const rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+    if(rm||!document.startViewTransition){flipTheme();return}
+    bloom(themeBtn);
+    const end=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    const vt=document.startViewTransition(()=>{flipTheme();themeBtn.classList.remove('spin');void themeBtn.offsetWidth;themeBtn.classList.add('spin')});
+    vt.ready.then(()=>{document.documentElement.animate({clipPath:['circle(0px at '+x+'px '+y+'px)','circle('+end+'px at '+x+'px '+y+'px)']},{duration:750,easing:'cubic-bezier(.4,0,.2,1)',pseudoElement:'::view-transition-new(root)'})}).catch(()=>{});
+  });
   document.querySelectorAll('.fq').forEach(b=>b.addEventListener('click',()=>b.parentElement.classList.toggle('open')));
   const calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
   document.querySelectorAll('.ch').forEach(a=>{
@@ -256,7 +390,7 @@ document.documentElement.classList.add('js');
       if(a.classList.contains('pressed'))return;
       if(calm)return;
       e.preventDefault();
-      a.classList.add('pressed');
+      a.classList.add('pressed');const goEl=a.querySelector('.go');if(goEl)goEl.classList.add('busy');
       const fx=document.createElement('span');
       fx.className='tapfx';
       a.appendChild(fx);
@@ -266,10 +400,10 @@ document.documentElement.classList.add('js');
       setTimeout(()=>{
         if(blank){
           const w=window.open(href,'_blank');
-          if(w){w.opener=null;setTimeout(()=>a.classList.remove('pressed'),1200);return}
+          if(w){w.opener=null;setTimeout(()=>{a.classList.remove('pressed');if(goEl)goEl.classList.remove('busy')},1400);return}
         }
-        a.classList.remove('pressed');window.location.href=href;
-      },430);
+        a.classList.remove('pressed');if(goEl)goEl.classList.remove('busy');window.location.href=href;
+      },650);
     });
   });
   const all=()=>document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));
@@ -281,6 +415,82 @@ document.documentElement.classList.add('js');
       setTimeout(()=>{const f=document.querySelector('.rv');if(f&&!f.classList.contains('in'))all()},2000);
     }else all();
   }catch(e){all()}
+
+  /* ---- extra motion ---- */
+  const rmq=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  // 29 odometer numbers
+  document.querySelectorAll('.no').forEach(n=>{const t=n.textContent;n.innerHTML='<span class="win"><span class="col"><i>00</i><i>'+t+'</i></span></span>'});
+  // 32 magnet + 05 gooey blob on rows
+  const list=document.querySelector('.list');
+  if(list){
+    const gb=document.createElement('i');gb.className='gb';list.insertBefore(gb,list.firstChild);
+    let top=0,h=0,t2;
+    const moveTo=row=>{const nt=row.offsetTop,nh=row.offsetHeight;
+      if(gb.style.opacity==='1'&&nt!==top){const a=Math.min(top,nt),b=Math.max(top+h,nt+nh);gb.style.transform='translateY('+a+'px)';gb.style.height=(b-a)+'px';clearTimeout(t2);t2=setTimeout(()=>{gb.style.transform='translateY('+nt+'px)';gb.style.height=nh+'px'},130)}
+      else{gb.style.transform='translateY('+nt+'px)';gb.style.height=nh+'px'}
+      top=nt;h=nh;gb.style.opacity='1'};
+    list.querySelectorAll('.ch').forEach(a=>{
+      a.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')moveTo(a)});
+      a.addEventListener('focus',()=>moveTo(a));
+      a.addEventListener('pointerdown',()=>moveTo(a));
+      a.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const no=a.querySelector('.no'),r=no.getBoundingClientRect();const dx=e.clientX-(r.left+r.width/2);no.style.translate=Math.max(-7,Math.min(7,dx*.05))+'px 0'});
+      a.addEventListener('pointerleave',()=>{a.querySelector('.no').style.translate='0 0'});
+    });
+    list.addEventListener('pointerleave',()=>{gb.style.opacity='0'});
+    list.addEventListener('focusout',()=>{gb.style.opacity='0'});
+  }
+  // 09 paper plane on Join Telegram, 13 jelly on Explore
+  const mainBtn=document.querySelector('.btn-main');
+  if(mainBtn&&!rmq)mainBtn.addEventListener('click',e=>{
+    if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;
+    e.preventDefault();if(mainBtn.dataset.go)return;mainBtn.dataset.go='1';
+    const r=mainBtn.getBoundingClientRect(),p=document.createElement('span');p.className='plane';
+    p.innerHTML='<svg viewBox="0 0 24 24"><path d="M3 11.5 21 3l-8.5 18-2.2-7.3z" fill="currentColor"/></svg>';
+    p.style.left=(r.left+r.width/2)+'px';p.style.top=(r.top+r.height/2)+'px';document.body.appendChild(p);
+    mainBtn.classList.add('sent');const href=mainBtn.getAttribute('href');
+    setTimeout(()=>{mainBtn.classList.remove('sent');const w=window.open(href,'_blank');if(w){w.opener=null}else window.location.href=href},520);
+    setTimeout(()=>{p.remove();delete mainBtn.dataset.go},1000);
+  });
+  const ghost=document.querySelector('.btn-ghost');
+  if(ghost&&!rmq)ghost.addEventListener('click',()=>{ghost.classList.remove('jelly');void ghost.offsetWidth;ghost.classList.add('jelly');setTimeout(()=>ghost.classList.remove('jelly'),800)});
+  // 34 flip coin
+  const mono=document.querySelector('.mono');
+  if(mono&&!rmq)mono.addEventListener('click',()=>{mono.classList.remove('flip');void mono.offsetWidth;mono.classList.add('flip');setTimeout(()=>mono.classList.remove('flip'),950)});
+  // 30/10/35/27 floating menu
+  const fab=document.createElement('div');fab.className='fab';
+  fab.innerHTML='<i class="tk"></i><i class="pd"></i><button class="fb" type="button" aria-label="Menu"><span class="lq"><i></i><i></i></span><span class="tx">0%</span></button>';
+  const links=[...document.querySelectorAll('.ch')].map(a=>a.getAttribute('href')),tags=['TG','CM','WP','WA','YT'];
+  const names=[...document.querySelectorAll('.ch .nm')].map(n=>n.textContent);
+  links.concat(['#home']).forEach((h,k)=>{const a=document.createElement('a');a.className='it';a.href=h;a.style.setProperty('--k',k);a.textContent=k<5?tags[k]:'\u2191';a.setAttribute('aria-label',k<5?names[k]:'Top');if(k<5){a.target='_blank';a.rel='noopener'}fab.appendChild(a)});
+  document.body.appendChild(fab);
+  const fbtn=fab.querySelector('.fb'),lq=fab.querySelector('.lq'),tx=fab.querySelector('.tx'),pd=fab.querySelector('.pd'),items=fab.querySelectorAll('.it');
+  const place=()=>{const sg=document.documentElement.dir==='rtl'?-1:1;items.forEach((el,k)=>{const a=(180+k*18)*Math.PI/180,rr=108;el.style.setProperty('--x',(sg*rr*Math.cos(a)).toFixed(1)+'px');el.style.setProperty('--y',(rr*Math.sin(a)).toFixed(1)+'px')})};
+  place();
+  const closeFab=()=>fab.classList.remove('open');
+  fbtn.addEventListener('click',e=>{e.stopPropagation();place();fab.classList.toggle('open')});
+  document.addEventListener('click',e=>{if(!fab.contains(e.target))closeFab()});
+  items.forEach(el=>el.addEventListener('click',e=>{if(el.getAttribute('href')==='#home'){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'})}closeFab()}));
+  // 12 pebbles + 20 worm: section dots
+  const navd=document.createElement('div');navd.className='navd';
+  const secs=['home','channels','faq'].map(id=>document.getElementById(id)),ys=[8,30,52],sz=[7,10,13];
+  const worm=document.createElement('i');worm.className='wm';worm.style.top=(ys[0]-3)+'px';worm.style.height='6px';navd.appendChild(worm);
+  const dots=secs.map((sec,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',sec.id);b.style.setProperty('--y',ys[i]+'px');b.style.setProperty('--s',sz[i]+'px');b.addEventListener('click',()=>sec.scrollIntoView({behavior:'smooth'}));navd.appendChild(b);return b});
+  document.body.appendChild(navd);
+  let cur=-1,wt;
+  const setCur=i=>{if(i===cur)return;const old=cur<0?i:cur;cur=i;dots.forEach((d,j)=>d.classList.toggle('on',j<=i&&j===i));
+    const a=Math.min(ys[old],ys[i])-3,b=Math.max(ys[old],ys[i])+3;worm.style.top=a+'px';worm.style.height=(b-a)+'px';clearTimeout(wt);wt=setTimeout(()=>{worm.style.top=(ys[i]-3)+'px';worm.style.height='6px'},200)};
+  // scroll driver
+  const topbar=document.querySelector('.top');let tick=false;
+  const onScroll=()=>{tick=false;
+    const y=window.scrollY,max=Math.max(1,document.documentElement.scrollHeight-innerHeight),p=Math.min(1,Math.max(0,y/max));
+    topbar.classList.toggle('sm',y>90);
+    fab.classList.toggle('show',y>220);
+    lq.style.transform='translateY('+((1-p)*100)+'%)';tx.firstChild&&(tx.firstChild.nodeValue=Math.round(p*100)+'%');
+    pd.style.transform='rotate('+(Math.round(p*10)*30)+'deg)';
+    let c=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.45)c=i});setCur(c)};
+  window.addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
+  window.addEventListener('resize',onScroll);
+  onScroll();
   applyLanguage();applyTheme();
 })();
 </script>
