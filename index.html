@@ -483,6 +483,20 @@ html[dir="rtl"] .ugo{transform:scaleX(-1)}
 .cats.in .cat{animation:mSpaceInUp .6s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(.25s + var(--k,0)*.07s)}
 .cats .cat:nth-child(2){--k:1}.cats .cat:nth-child(3){--k:2}.cats .cat:nth-child(4){--k:3}.cats .cat:nth-child(5){--k:4}.cats .cat:nth-child(6){--k:5}
 @media(prefers-reduced-motion:reduce){.stats.in .st b,.upd.in .ugo,.cats.in .cat{animation:none}}
+
+/* ===== v6: more Magic CSS effects (puffIn, swashIn, twisterIn, spaceInUp, boingInUp). translate/scale/rotate/opacity only ===== */
+@keyframes mPuffIn{0%{opacity:0;scale:1.8}100%{opacity:1;scale:1}}
+@keyframes mBoingIn{0%{opacity:0;scale:.3;translate:0 -40%}50%{opacity:1;scale:1.15;translate:0 6%}75%{scale:.95;translate:0 -2%}100%{opacity:1;scale:1;translate:0 0}}
+@keyframes mSlideIn{0%{opacity:0;translate:0 60%}100%{opacity:1;translate:0 0}}
+.cta.in .shr{animation:mTwisterIn 1s cubic-bezier(.22,1,.36,1) .9s both}
+.ch.in .txt{animation:mSlideIn .8s cubic-bezier(.22,1,.36,1) calc(.3s + var(--i,0)*.11s) both}
+.gbd.in .kbd{animation:mSwashIn .7s cubic-bezier(.34,1.4,.5,1) .8s both}
+.fi.in .pl{animation:mTwisterIn .9s cubic-bezier(.22,1,.36,1) calc(.35s + var(--i,0)*.12s) both}
+.band .be.in i{animation:mBoingIn .9s cubic-bezier(.22,1,.36,1) .5s both}
+.band .be.in .bet{animation:mPuffIn .8s cubic-bezier(.22,1,.36,1) .25s both}
+.dock button{animation:mBoingIn .8s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(.5s + var(--k,0)*.09s)}
+.dock button:nth-of-type(2){--k:1}.dock button:nth-of-type(3){--k:2}.dock button:nth-of-type(4){--k:3}.dock button:nth-of-type(5){--k:4}
+@media(prefers-reduced-motion:reduce){.cta.in .shr,.ch.in .txt,.gbd.in .kbd,.fi.in .pl,.band .be.in i,.band .be.in .bet,.dock button{animation:none}}
 </style>
 </head>
 <body>
