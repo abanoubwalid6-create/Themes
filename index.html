@@ -472,6 +472,17 @@ html[dir="rtl"] .ugo{transform:scaleX(-1)}
   .ch:nth-child(2) .ds{font-size:.74rem}
 }
 @media(prefers-reduced-motion:reduce){.udot{animation:none}}
+
+/* ===== v5: three effects adapted from Magic CSS (swashIn, twisterIn, spaceInUp). transform/opacity only, no layout work ===== */
+@keyframes mSwashIn{0%{opacity:0;scale:0}90%{opacity:1;scale:.9}100%{opacity:1;scale:1}}
+@keyframes mTwisterIn{0%{opacity:0;scale:0;rotate:360deg;translate:0 100%}30%{opacity:0;scale:0;rotate:360deg;translate:0 100%}100%{opacity:1;scale:1;rotate:0deg;translate:0 0}}
+@keyframes mSpaceInUp{0%{opacity:0;scale:.2;translate:0 160%}100%{opacity:1;scale:1;translate:0 0}}
+.stats.in .st b{animation:mSwashIn .7s cubic-bezier(.34,1.3,.5,1) both;animation-delay:calc(.35s + var(--k,0)*.14s)}
+.stats .st:nth-child(2) b{--k:1}.stats .st:nth-child(3) b{--k:2}
+.upd.in .ugo{animation:mTwisterIn 1s cubic-bezier(.22,1,.36,1) .45s both}
+.cats.in .cat{animation:mSpaceInUp .6s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(.25s + var(--k,0)*.07s)}
+.cats .cat:nth-child(2){--k:1}.cats .cat:nth-child(3){--k:2}.cats .cat:nth-child(4){--k:3}.cats .cat:nth-child(5){--k:4}.cats .cat:nth-child(6){--k:5}
+@media(prefers-reduced-motion:reduce){.stats.in .st b,.upd.in .ugo,.cats.in .cat{animation:none}}
 </style>
 </head>
 <body>
@@ -544,7 +555,7 @@ html[dir="rtl"] .ugo{transform:scaleX(-1)}
   </section>
   <footer class="foot rv">
     <big data-i18n="footerBig">Xiaomi Studio</big>
-    <div><span data-i18n="footer">Community made for Xiaomi fans.</span> · <a href="https://github.com/abanoubwalid6-create" target="_blank" rel="noopener">GitHub</a> · <a href="#home" data-i18n="backTop">Back to top</a></div>
+    <div><span data-i18n="footer">Community made for Xiaomi fans.</span> · <a href="#home" data-i18n="backTop">Back to top</a></div>
   </footer>
 </div>
 <nav class="dock" aria-label="Sections"><i class="dp"></i>
