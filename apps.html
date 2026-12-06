@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Apps · Xiaomi Studio</title>
+<meta name="description" content="App library for Xiaomi and HyperOS fans — real apps and mods from the Xiaomi Studio channels, one card each.">
+<meta name="theme-color" content="#0b0b10">
+<meta property="og:title" content="Apps · Xiaomi Studio">
+<meta property="og:description" content="App library for Xiaomi and HyperOS fans — real apps and mods from the Xiaomi Studio channels.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://abanoubwalid6-create.github.io/Themes/apps.html">
+<meta property="og:site_name" content="Xiaomi Studio">
+<meta property="og:image" content="https://abanoubwalid6-create.github.io/Themes/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Apps · Xiaomi Studio">
+<meta name="twitter:description" content="App library for Xiaomi and HyperOS fans — real apps and mods from the Xiaomi Studio channels.">
+<meta name="twitter:image" content="https://abanoubwalid6-create.github.io/Themes/og-cover.png">
+<link rel="canonical" href="https://abanoubwalid6-create.github.io/Themes/apps.html">
+<link rel="preconnect" href="https://t.me" crossorigin>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Xiaomi Studio">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Apps · Xiaomi Studio","url":"https://abanoubwalid6-create.github.io/Themes/apps.html","description":"App library for Xiaomi and HyperOS fans.","inLanguage":["en","ar"],"isPartOf":{"@type":"WebSite","name":"Xiaomi Studio","url":"https://abanoubwalid6-create.github.io/Themes/"}}</script>
+<script>try{var d=document.documentElement;if(sessionStorage.getItem('xs-splash'))d.classList.add('nosplash');else sessionStorage.setItem('xs-splash','1')}catch(e){document.documentElement.classList.add('nosplash')}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e0d0b'/%3E%3Crect x='3' y='3' width='58' height='58' rx='12' fill='none' stroke='%23c9a96b' stroke-width='2'/%3E%3Ctext x='32' y='41' font-family='Georgia,serif' font-size='24' fill='%23c9a96b' text-anchor='middle'%3EXS%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#0b0b10;--surface:#17171f;--text:#f4f3ef;--muted:#9c9ba8;--gold:#ffd60a;--gold2:#ff8a3d;
+  --line:rgba(255,105,0,.22);--line2:rgba(255,255,255,.12);--ink:#101014;--rad:30px;
+  --spring:cubic-bezier(.34,1.56,.64,1);
+  --sans:ui-rounded,"SF Pro Rounded","Nunito","Varela Round",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic",Arial,sans-serif;
+}
+html[data-theme="light"]{
+  --bg:#ecebe6;--surface:#ffffff;--text:#101014;--muted:#66656e;--gold:#101014;--gold2:#ff5a00;
+  --line:rgba(255,105,0,.3);--line2:rgba(0,0,0,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);scroll-behavior:smooth}
+body{min-height:100vh;background:var(--bg);color:var(--text);font-family:var(--sans);font-weight:600;line-height:1.65;overflow-x:hidden;transition:background-color .4s,color .4s}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button,a{-webkit-tap-highlight-color:transparent}
+.wrap{width:min(100% - 24px,560px);margin:auto;padding-bottom:120px}
+.glow{position:fixed;z-index:-1;pointer-events:none;width:90vmax;height:90vmax;top:-55vmax;inset-inline-start:50%;margin-inline-start:-45vmax;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,105,0,.17),transparent 60%);animation:breathe 14s ease-in-out infinite alternate}
+html[data-theme="light"] .glow{background:radial-gradient(circle,rgba(255,105,0,.2),transparent 60%)}
+@keyframes breathe{to{transform:translate3d(0,6vmax,0) scale(1.08)}}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:10px 2px;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.brand{position:relative;display:flex;align-items:center;height:34px;max-width:230px;overflow:hidden;white-space:nowrap;font-weight:900;font-size:1rem;letter-spacing:.02em;transition:max-width .75s var(--spring)}
+.bf{transition:opacity .3s,transform .5s var(--spring);transform-origin:left center}
+html[dir="rtl"] .bf{transform-origin:right center}
+.bs{position:absolute;inset-inline-start:0;top:0;width:34px;height:34px;background:var(--ink);color:#ffd60a;border-radius:12px;display:grid;place-items:center;font-size:.78rem;font-weight:900;letter-spacing:.04em;opacity:0;transform:scale(.4);transition:opacity .3s .15s,transform .6s var(--spring) .1s}
+.top.sm .brand{max-width:34px}.top.sm .bf{opacity:0;transform:scaleX(.2)}.top.sm .bs{opacity:1;transform:none}
+.acts{display:flex;gap:8px}
+.chip{height:34px;min-width:34px;padding:0 14px;border:0;border-radius:999px;background:var(--surface);box-shadow:0 0 0 1px var(--line2);display:grid;place-items:center;font-size:.76rem;font-weight:800;letter-spacing:.06em;color:var(--text);transition:background .3s,transform .5s var(--spring)}
+.chip:active{transform:scale(.88,.94)}
+#langBtn{position:relative;width:76px;padding:0;direction:ltr;display:flex;align-items:center;overflow:hidden}
+#langBtn b{flex:1;font-weight:800;font-size:.72rem;position:relative;z-index:1;transition:color .3s}
+#langBtn .lk{position:absolute;left:3px;top:3px;bottom:3px;width:calc(50% - 3px);transition:transform .55s var(--spring)}
+#langBtn .lk::after{content:"";position:absolute;inset:0;border-radius:99px;background:#ffd60a}
+html[data-theme="light"] #langBtn .lk::after{background:#101014}
+#langBtn[data-l="ar"] .lk{transform:translateX(100%)}
+#langBtn[data-l="en"] b:nth-of-type(1),#langBtn[data-l="ar"] b:nth-of-type(2){color:#fff}
+html[data-theme="dark"] #langBtn[data-l="en"] b:nth-of-type(1),html[data-theme="dark"] #langBtn[data-l="ar"] b:nth-of-type(2){color:#101014}
+#langBtn[data-l="en"] b:nth-of-type(2),#langBtn[data-l="ar"] b:nth-of-type(1){color:var(--text)}
+
+/* hero */
+.ah{position:relative;overflow:hidden;isolation:isolate;margin-top:8px;padding:20px;border-radius:36px;background:var(--surface);box-shadow:inset 0 0 0 2px var(--gold)}
+.ah .ab{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.ah .ap{width:46px;height:46px;border-radius:15px;background:var(--ink);color:#ffd60a;display:grid;place-items:center;font-weight:900;font-size:.92rem;letter-spacing:.02em}
+.ah .ak{font-size:.64rem;font-weight:900;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.ah h1{font-size:clamp(2.5rem,12.5vw,3.5rem);font-weight:900;line-height:.9;letter-spacing:-.05em}
+.ah p{margin-top:12px;font-size:.88rem;font-weight:700;color:var(--muted);max-width:32ch}
+.ah .awm{position:absolute;z-index:-1;inset-inline-end:-10px;top:-26px;font-size:8rem;font-weight:900;line-height:1;color:transparent;-webkit-text-stroke:2px var(--gold);opacity:.13;pointer-events:none}
+
+/* sections */
+.sec{padding:30px 0 4px;content-visibility:auto;contain-intrinsic-size:auto 420px}
+.sec h2{font-size:.78rem;font-weight:900;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin:0 4px 12px}
+.search{display:flex;align-items:center;gap:10px;height:52px;padding:0 16px;border-radius:999px;background:var(--surface);box-shadow:0 0 0 1px var(--line2);color:var(--muted);margin-bottom:10px}
+.search input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--text);font:inherit;font-weight:700;font-size:.92rem}
+.search input::placeholder{color:var(--muted);opacity:.8}
+.search input::-webkit-search-cancel-button{display:none}
+.search .clr[hidden]{display:none}
+.search .clr{flex:none;width:28px;height:28px;border-radius:50%;background:var(--line2);color:var(--text);font-size:.9rem;display:grid;place-items:center;line-height:1}
+.cats{display:flex;gap:8px;overflow-x:auto;margin:0 -12px 12px;padding:2px 12px 8px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:none;height:36px;padding:0 16px;border-radius:999px;background:var(--surface);color:var(--text);font-weight:800;font-size:.78rem;box-shadow:0 0 0 1px var(--line2);transition:background .3s,color .3s,transform .4s var(--spring)}
+.cat:active{transform:scale(.93)}
+.cat.on{background:#ffd60a;color:#101014;box-shadow:none}
+html[data-theme="light"] .cat.on{background:#101014;color:#ffd60a}
+
+/* app cards */
+.apps{display:grid;gap:10px}
+.app{--c:#ffd60a;position:relative;display:flex;align-items:flex-start;gap:14px;padding:16px;border-radius:26px;background:var(--surface);box-shadow:0 0 0 1px var(--line2);overflow:hidden;isolation:isolate;transition:transform .5s var(--spring),box-shadow .35s}
+.app:hover{transform:translateY(-3px);box-shadow:0 0 0 2px var(--gold)}
+.app:active{transform:scale(1.012,.97)}
+.app.hide{display:none}
+.ai{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--c);color:var(--ink);font-weight:900;font-size:1.02rem;letter-spacing:-.02em;overflow:hidden}
+.ai img{width:34px;height:34px;object-fit:contain;border-radius:9px}
+.atx{flex:1;min-width:0}
+.an{display:block;font-size:1.16rem;font-weight:900;letter-spacing:-.02em;line-height:1.15}
+.ad{display:block;font-size:.82rem;font-weight:700;color:var(--muted);margin-top:4px;line-height:1.4}
+.am{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.mt{height:24px;padding:0 9px;border-radius:999px;display:inline-flex;align-items:center;font-size:.61rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);box-shadow:inset 0 0 0 1px var(--line2);direction:ltr;unicode-bidi:isolate}
+.mt.v{color:var(--bg);background:var(--gold);box-shadow:none;direction:ltr}
+.mt.c{color:var(--gold2)}
+.ago{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--line2);color:var(--text);font-weight:900;font-size:.95rem;transition:background .3s,color .3s,transform .45s var(--spring)}
+.app:hover .ago{background:var(--gold);color:var(--bg)}
+.nores{padding:26px 10px;text-align:center;color:var(--muted);font-weight:700;font-size:.9rem}
+.empty{margin-top:6px;padding:28px 20px;border-radius:26px;text-align:center;box-shadow:inset 0 0 0 2px var(--line2)}
+.empty .ei{width:52px;height:52px;margin:0 auto 14px;border-radius:16px;background:var(--line2);color:var(--text);display:grid;place-items:center}
+.empty b{display:block;font-size:1.02rem;font-weight:900}
+.empty p{margin-top:6px;font-size:.84rem;font-weight:700;color:var(--muted);line-height:1.45}
+.empty a{display:inline-flex;align-items:center;height:44px;margin-top:16px;padding:0 20px;border-radius:999px;background:var(--gold);color:var(--bg);font-weight:900;font-size:.84rem;transition:transform .4s var(--spring)}
+.empty a:active{transform:scale(.95)}
+.stats{display:flex;gap:8px;margin-top:16px}
+.st{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;border-radius:22px;background:var(--surface);box-shadow:0 0 0 1px var(--line2)}
+.st b{font-size:1.25rem;font-weight:900;letter-spacing:-.02em}
+.st i{font-style:normal;font-size:.6rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:center}
+.note{display:flex;gap:12px;padding:16px;border-radius:26px;background:var(--surface);box-shadow:0 0 0 1px var(--line2);color:var(--muted);font-size:.8rem;font-weight:700;line-height:1.45}
+.note svg{flex:none;color:var(--gold);margin-top:2px}
+
+/* contact band + footer */
+.band{--bfg:#101014;--bcirc:#101014;--bcircfg:#ff6900;--benv:#ffd60a;position:relative;width:100vw;margin:44px calc(50% - 50vw) 0;padding:40px max(20px,calc((100% - 560px)/2)) 46px;background:linear-gradient(160deg,#ff6900,#ff9a3d 55%,#ffc24a);color:var(--bfg);overflow:hidden;isolation:isolate}
+html[data-theme="light"] .band{--bfg:#f6f4ee;--bcirc:#ff6900;--bcircfg:#101014;--benv:#ff6900;background:linear-gradient(160deg,#1b1b22,#101014 60%,#15151b)}
+.band::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(135deg,rgba(0,0,0,.06) 0 2px,transparent 2px 11px)}
+html[data-theme="light"] .band::before{background:repeating-linear-gradient(135deg,rgba(255,255,255,.07) 0 2px,transparent 2px 11px)}
+.bwm{position:absolute;z-index:-1;inset-inline-end:-16px;bottom:-62px;font-size:13rem;line-height:1;font-weight:900;color:transparent;-webkit-text-stroke:2px var(--bfg);opacity:.14;pointer-events:none}
+.bk{display:flex;align-items:center;gap:10px;margin:0;font-size:.66rem;font-weight:900;letter-spacing:.2em;text-transform:uppercase;opacity:.82}
+.envwrap{flex:none;width:36px;height:36px;border-radius:12px;background:var(--benv);display:grid;place-items:center}
+.be{display:inline-flex;align-items:center;gap:12px;margin-top:18px;color:var(--bfg);font-weight:900;font-size:clamp(.92rem,5.2vw,1.5rem);letter-spacing:-.03em;line-height:1.1;transition:transform .4s var(--spring)}
+.bet{direction:ltr;unicode-bidi:isolate;white-space:nowrap;border-bottom:3px solid currentColor;padding-bottom:5px}
+.be i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--bcirc);color:var(--bcircfg);display:grid;place-items:center;font-size:.9rem;font-style:normal}
+.be:hover{transform:translateY(-2px)}
+.bd{margin:16px 0 0;font-size:.88rem;font-weight:700;opacity:.8;max-width:34ch;line-height:1.45}
+.foot{text-align:center;padding:34px 0 0;color:var(--muted);font-size:.78rem;letter-spacing:.04em}
+.foot big{display:block;font-size:1.2rem;font-weight:900;letter-spacing:.04em;color:var(--text);margin-bottom:10px}
+.foot a{color:var(--text);font-weight:900;text-decoration:underline}
+
+/* dock + back to top */
+.dock{position:fixed;z-index:50;left:50%;bottom:14px;translate:-50% 0;display:flex;gap:4px;padding:6px;border-radius:999px;background:color-mix(in srgb,var(--surface) 86%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 0 0 1px var(--line2),0 18px 40px -16px rgba(0,0,0,.5);direction:ltr}
+.dock a.dh,.dock button{position:relative;z-index:1;width:56px;height:46px;border-radius:999px;display:grid;place-items:center;color:var(--muted);transition:color .3s,transform .5s var(--spring)}
+.dock button.on{color:var(--ink)}
+html[data-theme="dark"] .dock button.on{color:#101014}
+.dock a.dh:active,.dock button:active{transform:scale(.88)}
+.dp{position:absolute;z-index:0;left:0;top:6px;height:46px;width:56px;border-radius:999px;background:#ffd60a;transition:transform .55s var(--spring),width .4s var(--spring)}
+html[data-theme="light"] .dp{background:#101014}
+html[data-theme="light"] .dock button.on{color:#ffd60a}
+.btt{position:fixed;z-index:45;inset-inline-end:16px;bottom:86px;width:48px;height:48px;border-radius:50%;background:var(--surface);color:var(--text);box-shadow:0 0 0 1px var(--line2),0 12px 26px -12px rgba(0,0,0,.6);display:grid;place-items:center;opacity:0;transform:scale(.4);pointer-events:none;transition:opacity .3s,transform .55s var(--spring)}
+.btt.show{opacity:1;transform:none;pointer-events:auto}
+.btt:active{transform:scale(.9)}
+
+/* motion */
+html.js .rv{opacity:0;transform:translate3d(0,16px,0);transition:opacity .9s ease,transform .9s cubic-bezier(.22,1,.36,1);transition-delay:calc(var(--i,0)*110ms)}
+html.js .rv.in{opacity:1;transform:none}
+html.js .app.rv{transform-origin:50% 100%;transform:perspective(700px) rotateX(78deg);transition:opacity .6s ease,transform 1s cubic-bezier(.34,1.56,.64,1);transition-delay:calc(var(--i,0)*110ms)}
+html.js .app.rv.in{transform:none}
+@keyframes mSpaceInUp{0%{opacity:0;scale:.2;translate:0 160%}100%{opacity:1;scale:1;translate:0 0}}
+.cats.in .cat{animation:mSpaceInUp .6s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(.2s + var(--k,0)*.07s)}
+.cats .cat:nth-child(2){--k:1}.cats .cat:nth-child(3){--k:2}.cats .cat:nth-child(4){--k:3}.cats .cat:nth-child(5){--k:4}.cats .cat:nth-child(6){--k:5}
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+:where(.cat,.chip,.app,.dock button,.dock a,.empty a,.btt):focus-visible{outline:3px solid var(--gold2);outline-offset:4px}
+#splash{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:var(--bg);pointer-events:none;animation:xsOut .45s ease .85s both}
+#splash b{width:76px;height:76px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;font-size:1.7rem;font-weight:900;color:var(--gold);letter-spacing:.04em;animation:xsPop .8s cubic-bezier(.22,1,.36,1) both}
+@keyframes xsPop{0%{transform:scale(.4);opacity:0}60%{opacity:1}100%{transform:none;opacity:1}}
+@keyframes xsOut{to{opacity:0;visibility:hidden}}
+html.nosplash #splash{display:none}
+#sbar{position:fixed;top:0;left:0;right:0;height:3px;z-index:90;background:linear-gradient(90deg,var(--gold2),var(--gold));transform:scaleX(0);transform-origin:0 50%;pointer-events:none;will-change:transform}
+html[dir="rtl"] #sbar{transform-origin:100% 50%}
+@media (max-width:340px){.bf{display:none}#langBtn{width:68px}.app{padding:14px;gap:12px}.ai{width:46px;height:46px}.an{font-size:1.06rem}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0ms!important}
+  html.js .rv,html.js .app.rv{opacity:1;transform:none;transition:none}
+  .glow,#splash{animation:none}#splash{display:none}#sbar{display:none}
+}
+</style>
+</head>
+<body>
+<div id="splash" aria-hidden="true"><b>AP</b></div>
+<i id="sbar" aria-hidden="true"></i>
+<div class="glow" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="index.html"><span class="bf" data-i18n="brand">Xiaomi Studio</span><span class="bs" aria-hidden="true">XS</span></a>
+    <div class="acts">
+      <a class="chip ctag" href="#contact" aria-label="Contact"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg><span data-i18n="contactTitle">Contact</span></a>
+      <button class="chip" type="button" id="themeBtn" aria-label="Toggle theme"></button>
+      <button class="chip" type="button" id="langBtn" aria-label="Language"><i class="lk"></i><b>EN</b><b>ع</b></button>
+    </div>
+  </header>
+  <main id="apps">
+    <section class="ah">
+      <b class="awm" aria-hidden="true">AP</b>
+      <div class="ab"><span class="ap" aria-hidden="true">AP</span><span class="ak" data-i18n="heroKicker">App library</span></div>
+      <h1 data-i18n="heroTitle">Apps</h1>
+      <p data-i18n="heroText">Every app we post, in one place. Real links to the channel post, nothing hosted here.</p>
+      <div class="stats">
+        <span class="st"><b id="statApps">0</b><i data-i18n="statApps">Apps</i></span>
+        <span class="st"><b id="statCats">0</b><i data-i18n="statCats">Categories</i></span>
+        <span class="st"><b dir="ltr">TG</b><i data-i18n="statSrc">Telegram source</i></span>
+      </div>
+    </section>
+
+    <section class="sec" id="library">
+      <h2 data-i18n="libTitle">Library</h2>
+      <div class="search rv"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2"/></svg><input id="appSearch" type="search" autocomplete="off" aria-label="Search apps"><button class="clr" type="button" id="appClear" aria-label="Clear search" hidden>&times;</button></div>
+      <div class="cats rv" id="appCats" role="group" aria-label="App categories"></div>
+      <div class="nores" id="appNoRes" hidden><span data-i18n="noRes">No apps match that.</span></div>
+      <p class="sr-only" id="appSearchStatus" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="apps" id="appList"></div>
+      <div class="empty" id="appEmpty" hidden>
+        <span class="ei" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2.2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2.2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2.2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2.2"/></svg></span>
+        <b data-i18n="emptyTitle">The library is being built</b>
+        <p data-i18n="emptyText">The first apps land here soon. Got one worth adding? Send it over.</p>
+        <a href="mailto:xiaomistudio087@gmail.com?subject=Xiaomi%20Studio%20-%20app%20suggestion" data-i18n="emptyCta">Suggest an app</a>
+      </div>
+    </section>
+
+    <section class="sec" id="notes">
+      <h2 data-i18n="noteTitle">Before you install</h2>
+      <div class="note rv"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 9v5M12 17h.01"/></svg><span data-i18n="noteText">Files are downloaded from Telegram, not from this site. Check the post and the file name before installing, and know how to undo a change on your phone.</span></div>
+    </section>
+  </main>
+  <section class="band" id="contact">
+    <b class="bwm" aria-hidden="true">@</b>
+    <p class="bk"><span class="envwrap"><svg viewBox="0 0 48 48" width="26" height="26" aria-hidden="true"><rect x="5" y="11" width="38" height="27" rx="7" fill="#101014"/><path d="M8 16l16 12 16-12" fill="none" stroke="#ff6900" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-i18n="mailKicker">Ads · Ideas · Requests</span></p>
+    <a class="be" href="mailto:xiaomistudio087@gmail.com" aria-label="Email Xiaomi Studio"><span class="bet">xiaomistudio087@gmail.com</span><i aria-hidden="true">↗</i></a>
+    <p class="bd" data-i18n="bandDesc">Ads, suggestions or requests — no forms, just email.</p>
+  </section>
+  <footer class="foot">
+    <big>Xiaomi Studio</big>
+    <div><span data-i18n="footer">Community made for Xiaomi fans.</span> · <a href="index.html" data-i18n="backHome">Back home</a></div>
+  </footer>
+</div>
+<nav class="dock" aria-label="Sections"><i class="dp"></i>
+  <a class="dh" href="index.html" aria-label="Home"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg></a>
+  <button type="button" data-t="apps" aria-label="Apps"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2.5"/><rect x="13" y="3" width="8" height="8" rx="2.5"/><rect x="3" y="13" width="8" height="8" rx="2.5"/><rect x="13" y="13" width="8" height="8" rx="2.5"/></svg></button>
+  <button type="button" data-t="library" aria-label="Library"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2"/></svg></button>
+  <button type="button" data-t="contact" aria-label="Contact"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg></button>
+</nav>
+<button class="btt" type="button" id="btt" aria-label="Back to top"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<script>
+document.documentElement.classList.add('js');
+/* ------------------------------------------------------------------
+   APP DATA — one object per app. Add new entries at the top.
+   name/desc must exist in both languages: en{} and ar{}.
+   cat must be one of the CATS ids below.
+   icon: '' = gold monogram; or a path/URL to a png/svg (34x34 shown).
+   href: the real Telegram post. Nothing is hosted on this site.
+------------------------------------------------------------------- */
+const APPS = [
+  {
+    id:'hyperios',
+    name:'HyperiOS',
+    cat:'mods',
+    hue:'#b69cff',
+    version:'1.0.0',
+    size:'14 MB',
+    file:'HyperiOS-v1.0.0 (1).apk',
+    date:'2026-12-06',
+    href:'https://t.me/HyperOS_hub1/17',
+    en:{ name:'HyperiOS', desc:'iOS-style Liquid Glass inside WhatsApp, YouTube and Instagram. Runs on KernelSU with the LSPosed tool.' },
+    ar:{ name:'HyperiOS', desc:'شكل Liquid Glass الزجاجي زي آيفون جوه واتساب ويوتيوب وإنستجرام. بيشتغل بـ KernelSU مع LSPosed.' }
+  },
+  {
+    id:'gboard-blur',
+    name:'Gboard Blur',
+    cat:'tools',
+    hue:'#7cf5c0',
+    version:'',
+    size:'86.2 MB',
+    file:'GboardWu.apk',
+    date:'2026-12-05',
+    href:'https://t.me/redmi3321/568',
+    en:{ name:'Gboard Blur', desc:'Frosted-glass blur for your keyboard. Works on all devices and Android versions. One APK, a cleaner look.' },
+    ar:{ name:'Gboard Blur', desc:'تأثير زجاجي ضبابي لكيبوردك. بيشتغل على كل الأجهزة وإصدارات أندرويد. ملف واحد ومظهر أنظف.' }
+  }
+];
+
+const CATS = [
+  {id:'mods',  en:'Mods',   ar:'تعديلات'},
+  {id:'tools', en:'Tools',  ar:'أدوات'},
+  {id:'media', en:'Media',  ar:'ميديا'},
+  {id:'xiaomi',en:'Xiaomi', ar:'شاومي'},
+  {id:'games', en:'Games',  ar:'ألعاب'}
+];
+</script>
+<script>
+(() => {
+  const T = {
+    en:{ brand:'Xiaomi Studio', contactTitle:'Contact', heroKicker:'App library', heroTitle:'Apps',
+      heroText:'Every app we post, in one place. Real links to the channel post, nothing hosted here.',
+      statApps:'Apps', statCats:'Categories', statSrc:'Telegram source', libTitle:'Library',
+      searchPh:'Search apps', noRes:'No apps match that.', all:'All',
+      emptyTitle:'The library is being built', emptyText:'The first apps land here soon. Got one worth adding? Send it over.', emptyCta:'Suggest an app',
+      noteTitle:'Before you install', noteText:'Files are downloaded from Telegram, not from this site. Check the post and the file name before installing, and know how to undo a change on your phone.',
+      mailKicker:'Ads · Ideas · Requests', bandDesc:'Ads, suggestions or requests — no forms, just email.',
+      footer:'Community made for Xiaomi fans.', backHome:'Back home',
+      dock:['Home','Apps','Library','Contact'] },
+    ar:{ brand:'Xiaomi Studio', contactTitle:'تواصل', heroKicker:'مكتبة التطبيقات', heroTitle:'تطبيقات',
+      heroText:'كل تطبيق بننزله في مكان واحد. لينكات حقيقية لمنشور القناة، ومفيش ملفات مرفوعة على الموقع.',
+      statApps:'تطبيقات', statCats:'تصنيفات', statSrc:'المصدر تيليجرام', libTitle:'المكتبة',
+      searchPh:'دوّر في التطبيقات', noRes:'مفيش تطبيق بالاسم ده.', all:'الكل',
+      emptyTitle:'المكتبة لسه بتتبني', emptyText:'أول تطبيقات هتنزل هنا قريب. عندك تطبيق يستاهل؟ ابعتهولنا.', emptyCta:'اقترح تطبيق',
+      noteTitle:'قبل ما تنزّل', noteText:'الملفات بتتحمّل من تيليجرام، مش من الموقع. راجع المنشور واسم الملف قبل التثبيت، واعرف إزاي ترجع أي تغيير على موبايلك.',
+      mailKicker:'إعلانات · أفكار · طلبات', bandDesc:'إعلانات، اقتراحات أو طلبات — من غير فورمات، إيميل وخلاص.',
+      footer:'مجتمع لمحبي شاومي.', backHome:'رجوع للرئيسية',
+      dock:['الرئيسية','التطبيقات','المكتبة','تواصل'] }
+  };
+  const root = document.documentElement, langBtn = document.getElementById('langBtn'), themeBtn = document.getElementById('themeBtn');
+  const storage = {get(k,f){try{return localStorage.getItem(k)||f}catch(_){return f}},set(k,v){try{localStorage.setItem(k,v)}catch(_){}}};
+  let lang = storage.get('xiaomi-lang','en');
+  let theme = storage.get('xiaomi-theme','dark');
+  if(!Object.prototype.hasOwnProperty.call(T,lang)) lang='en';
+  if(theme!=='dark'&&theme!=='light') theme='dark';
+  const SUN='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>';
+  const MOON='<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.6 14.4A8.6 8.6 0 0 1 9.6 3.4a8.6 8.6 0 1 0 11 11z"/></svg>';
+  const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const normalize = v => String(v||'').toLocaleLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f\u064B-\u065F\u0670]/g,'')
+    .replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ـ/g,'')
+    .replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+  const monogram = n => String(n||'?').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+  const catOf = id => CATS.find(c=>c.id===id);
+  const appCats = () => { const used = new Set(APPS.map(a=>a.cat)); return CATS.filter(c=>used.has(c.id)); };
+
+  let cat = 'all';
+  const list = document.getElementById('appList'), catsBox = document.getElementById('appCats');
+  const inp = document.getElementById('appSearch'), clr = document.getElementById('appClear');
+  const noRes = document.getElementById('appNoRes'), emptyBox = document.getElementById('appEmpty');
+
+  function renderCats(){
+    const t=T[lang], cats=[{id:'all',en:'All',ar:'الكل'},...appCats()];
+    catsBox.innerHTML = cats.map((c,i)=>`<button class="cat${c.id===cat?' on':''}" type="button" aria-pressed="${c.id===cat}" data-cat="${c.id}" style="--k:${i}">${esc(lang==='ar'?c.ar:c.en)}</button>`).join('');
+    catsBox.querySelectorAll('.cat').forEach(b=>b.addEventListener('click',()=>{
+      cat=b.dataset.cat;
+      catsBox.querySelectorAll('.cat').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',String(on))});
+      apply();
+    }));
+  }
+  function renderApps(){
+    const L = lang==='ar'?'ar':'en';
+    list.textContent='';
+    APPS.forEach((a,i)=>{
+      const t = (a[L]&&(a[L].desc||a[L].name)) ? a[L] : a.en;
+      const c = catOf(a.cat);
+      const el = document.createElement('a');
+      el.className = 'app rv';
+      el.href = a.href; el.target = '_blank'; el.rel = 'noopener noreferrer';
+      el.dataset.cat = a.cat;
+      el.dataset.search = normalize([a.name,t.name,t.desc,a.file,a.version,(c?c.en+' '+c.ar:'')].join(' '));
+      el.style.setProperty('--i',String(i));
+      el.style.setProperty('--c',a.hue||'#ffd60a');
+      const ic = document.createElement('span'); ic.className='ai'; ic.setAttribute('aria-hidden','true');
+      if(a.icon){ const img=document.createElement('img'); img.src=a.icon; img.alt=''; img.width=34; img.height=34; img.loading='lazy'; ic.appendChild(img); }
+      else { const b=document.createElement('b'); b.textContent=monogram(t.name||a.name); ic.appendChild(b); }
+      const tx = document.createElement('span'); tx.className='atx';
+      const nm = document.createElement('span'); nm.className='an'; nm.textContent = t.name||a.name;
+      const ds = document.createElement('span'); ds.className='ad'; ds.textContent = t.desc||'';
+      tx.appendChild(nm); tx.appendChild(ds);
+      const meta = [];
+      if(a.version) meta.push(['mt v','v'+a.version]);
+      if(a.size) meta.push(['mt',a.size]);
+      if(c) meta.push(['mt c', lang==='ar'?c.ar:c.en]);
+      if(meta.length){
+        const am = document.createElement('span'); am.className='am';
+        meta.forEach(pair=>{const m=document.createElement('span'); m.className=pair[0]; m.textContent=pair[1]; am.appendChild(m)});
+        tx.appendChild(am);
+      }
+      const go = document.createElement('span'); go.className='ago'; go.setAttribute('aria-hidden','true'); go.textContent='\u2197';
+      el.appendChild(ic); el.appendChild(tx); el.appendChild(go);
+      el.addEventListener('click',e=>{
+        if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0) return;
+        el.animate([{transform:'scale(1)'},{transform:'scale(1.012,.97)'},{transform:'scale(1)'}],{duration:420,easing:'cubic-bezier(.22,1,.36,1)'});
+      });
+      list.appendChild(el);
+    });
+    document.getElementById('statApps').textContent = APPS.length;
+    document.getElementById('statCats').textContent = appCats().length;
+    emptyBox.hidden = APPS.length>0;
+    observe();
+  }
+  function apply(){
+    const q = normalize(inp.value);
+    let vis = 0;
+    list.querySelectorAll('.app').forEach(el=>{
+      const ok = (cat==='all'||el.dataset.cat===cat) && (!q || (el.dataset.search||'').includes(q));
+      el.classList.toggle('hide',!ok); if(ok) vis++;
+    });
+    const filtered = q!=='' || cat!=='all';
+    noRes.hidden = !(APPS.length>0 && vis===0);
+    clr.hidden = !inp.value.trim();
+    const st = document.getElementById('appSearchStatus');
+    if(st){ const ar = lang==='ar';
+      st.textContent = vis===0 ? (APPS.length? (ar?'مفيش نتائج مطابقة':'No matching apps') : '') : filtered ? (ar?`عدد النتائج: ${vis}`:`${vis} ${vis===1?'app':'apps'} found`) : '';
+    }
+  }
+  let io=null;
+  function observe(){
+    if(!('IntersectionObserver' in window)){ document.querySelectorAll('.rv').forEach(e=>e.classList.add('in')); return; }
+    if(!io) io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1,rootMargin:'0px 0px -6% 0px'});
+    document.querySelectorAll('.rv:not(.in)').forEach(e=>io.observe(e));
+  }
+  function applyLanguage(){
+    const t = T[lang]; root.lang = lang; root.dir = lang==='ar'?'rtl':'ltr';
+    document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n; if(t[k]) el.textContent=t[k]});
+    langBtn.dataset.l = lang;
+    langBtn.setAttribute('aria-label', lang==='ar'?'تغيير اللغة':'Change language');
+    themeBtn.setAttribute('aria-label', lang==='ar'?'تغيير المظهر':'Toggle theme');
+    inp.setAttribute('aria-label', lang==='ar'?'البحث في التطبيقات':'Search apps');
+    inp.placeholder = t.searchPh;
+    clr.setAttribute('aria-label', lang==='ar'?'مسح البحث':'Clear search');
+    catsBox.setAttribute('aria-label', lang==='ar'?'تصنيفات التطبيقات':'App categories');
+    document.querySelector('.dock').setAttribute('aria-label', lang==='ar'?'أقسام الصفحة':'Page sections');
+    document.querySelectorAll('.dock a.dh,.dock button').forEach((b,i)=>b.setAttribute('aria-label', t.dock[i]||'Section'));
+    document.getElementById('btt').setAttribute('aria-label', lang==='ar'?'العودة للأعلى':'Back to top');
+    const st=document.getElementById('appSearchStatus'); if(st) st.textContent='';
+    renderCats(); renderApps(); apply();
+  }
+  function applyTheme(){ root.dataset.theme = theme; themeBtn.innerHTML = theme==='dark'?SUN:MOON; document.querySelector('meta[name=theme-color]').content = theme==='dark'?'#0b0b10':'#ecebe6'; }
+  langBtn.addEventListener('click',()=>{lang=lang==='en'?'ar':'en';storage.set('xiaomi-lang',lang);applyLanguage()});
+  themeBtn.addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';storage.set('xiaomi-theme',theme);applyTheme()});
+  inp.addEventListener('input',apply);
+  clr.addEventListener('click',()=>{inp.value='';apply();inp.focus()});
+  applyLanguage(); applyTheme();
+
+  // dock
+  (()=>{const d=document.querySelector('.dock'),p=d.querySelector('.dp'),bs=[...d.querySelectorAll('button')],ids=['apps','library','contact'];let cur=-1,t;
+    const at=i=>({l:bs[i].offsetLeft,w:bs[i].offsetWidth});
+    const set=i=>{if(i===cur)return;const o=cur<0?i:cur;cur=i;bs.forEach((b,k)=>{b.classList.toggle('on',k===i);k===i?b.setAttribute('aria-current','location'):b.removeAttribute('aria-current')});
+      const A=at(o),B=at(i),l=Math.min(A.l,B.l),r=Math.max(A.l+A.w,B.l+B.w);
+      p.style.transform='translateX('+l+'px)';p.style.width=(r-l)+'px';clearTimeout(t);
+      t=setTimeout(()=>{p.style.transform='translateX('+B.l+'px)';p.style.width=B.w+'px'},140)};
+    const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+    bs.forEach((b,i)=>b.addEventListener('click',()=>{const el=document.getElementById(ids[i]); if(el) el.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'})}));
+    const f=()=>{let c=0;ids.forEach((id,i)=>{const el=document.getElementById(id); if(el&&el.getBoundingClientRect().top<innerHeight*.35)c=i});set(c)};
+    addEventListener('scroll',()=>requestAnimationFrame(f),{passive:true});addEventListener('resize',()=>{cur=-1;f()});setTimeout(f,60);
+  })();
+
+  // scroll: header shrink + progress + back to top
+  (()=>{const bar=document.getElementById('sbar'),topbar=document.querySelector('.top'),btt=document.getElementById('btt');let q=false;
+    const upd=()=>{q=false;const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
+      bar.style.transform='scaleX('+(h>0?Math.min(1,Math.max(0,y/h)):0).toFixed(4)+')';
+      topbar.classList.toggle('sm',y>90); btt.classList.toggle('show',y>220)};
+    addEventListener('scroll',()=>{if(!q){q=true;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',upd);upd();
+    btt.addEventListener('click',()=>scrollTo({top:0,behavior:(window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches)?'auto':'smooth'}));
+  })();
+  observe();
+  if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+})();
+</script>
+</body>
+</html>
