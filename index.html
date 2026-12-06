@@ -29,7 +29,7 @@
 <meta name="robots" content="index,follow,max-image-preview:large">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Xiaomi Studio","url":"https://abanoubwalid6-create.github.io/Themes/","description":"Themes, wallpapers and community channels for Xiaomi fans.","inLanguage":["en","ar"],"sameAs":["https://t.me/redmi3321","https://t.me/themes345","https://t.me/themesXiaomia","https://t.me/HyperOS_hub1"]}</script>
 <script>try{var d=document.documentElement;if(sessionStorage.getItem('xs-splash'))d.classList.add('nosplash');else sessionStorage.setItem('xs-splash','1')}catch(e){document.documentElement.classList.add('nosplash')}</script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e0d0b'/%3E%3Crect x='3' y='3' width='58' height='58' rx='12' fill='none' stroke='%23c9a96b' stroke-width='2'/%3E%3Ctext x='32' y='41' font-family='Georgia,serif' font-size='24' fill='%23c9a96b' text-anchor='middle'%3EXS%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%230e0d0b%27%2F%3E%3Crect%20x%3D%273%27%20y%3D%273%27%20width%3D%2758%27%20height%3D%2758%27%20rx%3D%2712%27%20fill%3D%27none%27%20stroke%3D%27%23c9a96b%27%20stroke-width%3D%272%27%2F%3E%3Ctext%20x%3D%2732%27%20y%3D%2741%27%20font-family%3D%27Georgia%2Cserif%27%20font-size%3D%2724%27%20fill%3D%27%23c9a96b%27%20text-anchor%3D%27middle%27%3EXS%3C%2Ftext%3E%3C%2Fsvg%3E">
 <title>Xiaomi Studio</title>
 <style>
 :root{
@@ -132,7 +132,7 @@ html[dir="rtl"] .ch:hover .go{transform:scaleX(-1) translate3d(6px,0,0)}
 .fi.open .fa>div{padding-bottom:14px}
 
 .foot{text-align:center;padding:26px 0 4px;color:var(--muted);font-size:.78rem;letter-spacing:.04em}
-.foot big{display:block;font-family:var(--serif);font-size:1.35rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text);margin-bottom:10px;font-weight:500}
+.foot big,.foot .fbig{display:block;font-family:var(--serif);font-size:1.35rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text);margin-bottom:10px;font-weight:500}
 .foot a{color:var(--gold)}
 
 html.js .rv{opacity:0;transform:translate3d(0,16px,0);transition:opacity .9s ease,transform .9s cubic-bezier(.22,1,.36,1);transition-delay:calc(var(--i,0)*110ms)}
@@ -405,7 +405,7 @@ html[data-theme="light"] .dp{background:#101014}
 html[data-theme="light"] .dock button.on{color:#ffd60a}
 .fab{bottom:86px}
 .foot{padding:34px 0 0}
-.foot big{font-size:1.2rem;font-weight:900;letter-spacing:.04em;text-transform:none}
+.foot big,.foot .fbig{font-size:1.2rem;font-weight:900;letter-spacing:.04em;text-transform:none}
 .foot a{color:var(--text);font-weight:900;text-decoration:underline}
 .fb{z-index:2;border:2px solid var(--text);background:var(--surface)}
 .fab .it{z-index:1;background:#ffd60a;color:#101014;border:0;font-weight:900}
@@ -571,6 +571,73 @@ html[dir="rtl"] .pk.live:hover .pa{transform:scaleX(-1) translate3d(3px,0,0)}
 .s2{width:38px;height:38px;top:44px;inset-inline-end:58px;border-radius:13px}
 .s3{width:22px;height:22px;top:86px;inset-inline-end:6px}
 @media (max-width:340px){.hero h1{font-size:1.75rem}}
+/* ===== v9: lighter surfaces, calmer motion, real desktop layout ===== */
+:root{--rad:28px;--line2:rgba(255,255,255,.075);--soft:#e8e6de}
+html[data-theme="light"]{--surface:#f8f7f3;--line2:rgba(16,16,20,.07)}
+body{font-weight:500}
+.sec{padding:46px 0 6px}
+.sec h2{margin:0 6px 14px}
+.pick{gap:12px;margin:18px 0 10px}
+.hero{margin-top:12px;--tb:#ffe066}
+html[data-theme="light"] .hero{--tb:#101014}
+.list{gap:12px;grid-auto-rows:150px}
+.faq{gap:12px;padding-bottom:10px}
+.stats{margin-top:16px;padding:18px 12px}
+.band{margin-top:64px;padding-top:52px}
+.foot{padding-top:40px}
+.wrap{padding-bottom:150px}
+html[dir] .foot2,.foot .qr{margin-bottom:0}
+.pk{min-height:78px}
+.pk.soon{opacity:.6}
+.band{background:linear-gradient(160deg,#f0871f,#f6a95c 55%,#f9c982)}
+html[data-theme="light"] .band{background:linear-gradient(160deg,#23232b,#14141a 60%,#191920)}
+.ch .no{background:rgba(255,255,255,.62);color:var(--ink)}
+.feat{background:rgba(16,16,20,.82);color:#ffd60a}
+.ch{background:color-mix(in srgb,var(--c) 76%,var(--soft))}
+.ch:nth-child(2){background:linear-gradient(180deg,color-mix(in srgb,var(--c) 82%,var(--soft)),color-mix(in srgb,var(--c) 66%,var(--soft)))}
+.ch .nm{font-weight:800;font-size:1.32rem;line-height:1.12;overflow-wrap:break-word}
+.ch:nth-child(2) .nm{font-size:1.58rem}
+.ch .txt{inset-inline:15px}
+.ch .ds{font-size:.72rem}
+.ch:nth-child(2) .ds{font-size:.78rem}
+.upd{background:color-mix(in srgb,var(--c) 78%,var(--soft))}
+.fi:nth-child(1){background:color-mix(in srgb,#ff7a66 76%,var(--soft))}
+.fi:nth-child(2){background:color-mix(in srgb,#b69cff 76%,var(--soft))}
+.fi:nth-child(3){background:color-mix(in srgb,#7cf5c0 76%,var(--soft))}
+.ch,.upd,.pk,.fi{box-shadow:0 0 0 1px var(--line2)}
+.ch,.upd,.pk,.fi{transition:transform .5s cubic-bezier(.22,1,.36,1),box-shadow .4s,background .4s}
+/* motion: keep only the quiet ones */
+.sh,.mono i,.mono b,.btn-main::after,.ch .go,.pk.live .pa,.eq b,.bellic,.wavex i,.udot,.kbd i,.envwrap,.fl,.fb .lq i,.dock button{animation:none!important}
+.mono i,.btn-main::after{display:none}
+html.js .rv,html.js .ch.rv,html.js .fi.rv{opacity:0;transform:translate3d(0,12px,0);transition:opacity .7s ease,transform .75s cubic-bezier(.22,1,.36,1);transition-delay:calc(var(--i,0)*60ms)}
+html.js .rv.in,html.js .ch.rv.in,html.js .fi.rv.in{opacity:1;transform:none}
+.stats.in .st b,.upd.in .ugo,.cats.in .cat,.cta.in .shr,.ch.in .txt,.gbd.in .kbd,.fi.in .pl,.band .be.in i,.band .be.in .bet{animation:none!important}
+.no .col{transition:transform .8s cubic-bezier(.22,1,.36,1);transition-delay:calc(var(--i,0)*60ms + 180ms)}
+@supports (animation-timeline:scroll()){.hero .mono,.hero h1,.hero>p,.hero .cta{animation:none!important}}
+@media (min-width:900px){
+  .wrap{width:min(100% - 64px,1080px)}
+  main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px;align-items:start}
+  .pick{grid-column:1;grid-row:1;margin-top:8px}
+  .hero{grid-column:2;grid-row:1;margin-top:8px}
+  .sec{grid-column:1/-1}
+  .list{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:176px}
+  .list .ch{grid-column:auto!important;grid-row:auto!important}
+  .faq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;margin-inline:0;padding:0}
+  .fi{flex:1 1 auto;min-height:0}
+  .hero h1{font-size:clamp(2.2rem,3.4vw,3rem)}
+  .band{padding-inline:max(24px,calc((100% - 1080px)/2 + 24px))}
+  .wrap{padding-bottom:180px}
+}
+@media(prefers-reduced-motion:reduce){
+  html.js .rv,html.js .ch.rv,html.js .fi.rv{opacity:1!important;transform:none!important;transition:none!important;transition-delay:0s!important}
+}
+/* v9: language pill drawn as a real background so the label contrast is measured correctly */
+#langBtn{width:76px;padding:3px;align-items:stretch;gap:0;direction:ltr}
+#langBtn .lk{display:none}
+#langBtn b{flex:1;display:grid;place-items:center;border-radius:99px;font-weight:800;font-size:.72rem;color:var(--text);transition:background .4s,color .4s}
+#langBtn[data-l="en"] b:nth-of-type(1),#langBtn[data-l="ar"] b:nth-of-type(2){background:#ffd60a;color:#101014}
+html[data-theme="light"] #langBtn[data-l="en"] b:nth-of-type(1),html[data-theme="light"] #langBtn[data-l="ar"] b:nth-of-type(2){background:#101014;color:#fff}
+#langBtn[data-l="en"] b:nth-of-type(2),#langBtn[data-l="ar"] b:nth-of-type(1){background:transparent;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -656,11 +723,11 @@ html[dir="rtl"] .pk.live:hover .pa{transform:scaleX(-1) translate3d(3px,0,0)}
   <section class="band" id="contact">
     <b class="bwm" aria-hidden="true">@</b>
     <p class="bk rv"><span class="envwrap"><svg viewBox="0 0 48 48" width="26" height="26" aria-hidden="true"><rect x="5" y="11" width="38" height="27" rx="7" fill="#101014"/><path class="fl" d="M8 16l16 12 16-12" fill="none" stroke="#ff6900" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-i18n="mailKicker">Ads · Ideas · Requests</span></p>
-    <a class="be rv" href="mailto:xiaomistudio087@gmail.com" aria-label="Email Xiaomi Studio"><span class="bet">xiaomistudio087@gmail.com</span><i aria-hidden="true">↗</i></a>
+    <a class="be rv" href="mailto:xiaomistudio087@gmail.com" aria-label="Email Xiaomi Studio: xiaomistudio087@gmail.com"><span class="bet">xiaomistudio087@gmail.com</span><i aria-hidden="true">↗</i></a>
     <p class="bd rv" data-i18n="bandDesc">Ads, suggestions or requests — no forms, just email.</p>
   </section>
   <footer class="foot rv">
-    <big data-i18n="footerBig">Xiaomi Studio</big>
+    <span class="fbig" data-i18n="footerBig">Xiaomi Studio</span>
     <div><span data-i18n="footer">Community made for Xiaomi fans.</span> · <a href="#home" data-i18n="backTop">Back to top</a></div>
     <div class="foot2"><a href="mailto:xiaomistudio087@gmail.com?subject=Xiaomi%20Studio%20-%20problem%20report" data-i18n="report">Report a problem</a></div>
     <p class="dev" id="devNote" hidden><a id="devLink" href="https://telegram.org/apps" target="_blank" rel="noopener" data-i18n="devAndroid">Get Telegram for Android</a></p>
@@ -710,10 +777,10 @@ document.documentElement.classList.add('js');
   function applyLanguage(){const t=translations[lang];root.lang=lang;root.dir=lang==='ar'?'rtl':'ltr';
     document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(t[k])el.textContent=t[k]});
     langBtn.dataset.l=lang;
-    langBtn.setAttribute('aria-label',lang==='ar'?'تغيير اللغة':'Change language');
+    langBtn.setAttribute('aria-label',lang==='ar'?'ENع — تغيير اللغة':'ENع — Change language');
     themeBtn.setAttribute('aria-label',lang==='ar'?'تغيير المظهر':'Toggle theme');
     const share=document.getElementById('shareBtn');if(share)share.setAttribute('aria-label',lang==='ar'?'مشاركة الصفحة':'Share this page');
-    const email=document.querySelector('.be');if(email)email.setAttribute('aria-label',lang==='ar'?'راسل Xiaomi Studio':'Email Xiaomi Studio');
+    const email=document.querySelector('.be');if(email)email.setAttribute('aria-label',lang==='ar'?'راسل Xiaomi Studio على xiaomistudio087@gmail.com':'Email Xiaomi Studio at xiaomistudio087@gmail.com');
     const search=document.getElementById('chSearch');if(search)search.setAttribute('aria-label',lang==='ar'?'البحث في القنوات':'Search channels');
     const clear=document.getElementById('chClear');if(clear)clear.setAttribute('aria-label',lang==='ar'?'مسح البحث':'Clear search');
     const cats=document.querySelector('.cats');if(cats)cats.setAttribute('aria-label',lang==='ar'?'تصنيفات القنوات':'Channel categories');
