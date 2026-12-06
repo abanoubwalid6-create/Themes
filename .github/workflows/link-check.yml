@@ -15,7 +15,7 @@ jobs:
           python3 - <<'PY'
           import re, os, sys
           bad = []
-          for page in ("index.html", "404.html"):
+          for page in ("index.html", "apps.html", "404.html"):
               if not os.path.exists(page):
                   bad.append("missing page: " + page); continue
               html = open(page, encoding="utf-8").read()
