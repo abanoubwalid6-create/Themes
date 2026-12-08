@@ -1,4 +1,4 @@
-name: Link check
+name: Link and SEO check
 on:
   push:
     branches: [main]
@@ -10,25 +10,55 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Check internal links and files
+      - name: Check internal links, files and page basics
         run: |
           python3 - <<'PY'
-          import re, os, sys
+          import os, re, sys
           bad = []
-          for page in ("index.html", "apps.html", "404.html"):
+          pages = ("index.html", "apps.html", "ar/index.html", "ar/apps.html", "404.html")
+          base = "https://abanoubwalid6-create.github.io/Themes/"
+
+          for page in pages:
               if not os.path.exists(page):
                   bad.append("missing page: " + page); continue
               html = open(page, encoding="utf-8").read()
+              here = os.path.dirname(page)
               for ref in re.findall(r'(?:href|src)="([^"]+)"', html):
-                  if re.match(r'(https?:|mailto:|data:|#|tel:)', ref): continue
+                  if re.match(r'(https?:|mailto:|data:|#|tel:|//)', ref): continue
                   path = ref.split("#")[0].split("?")[0]
-                  if path and not os.path.exists(path):
+                  if not path: continue
+                  target = os.path.normpath(os.path.join(here, path))
+                  if not os.path.exists(target):
                       bad.append(page + " -> " + ref)
               ids = set(re.findall(r'id="([^"]+)"', html))
               for ref in re.findall(r'href="#([^"]+)"', html):
                   if ref and ref not in ids: bad.append(page + " -> #" + ref)
-          for f in ("manifest.webmanifest", "sw.js", "robots.txt", "sitemap.xml", "og-cover.png"):
+              if page != "404.html":
+                  for tag, label in ((r"<title>[^<]+</title>", "title"),
+                                     (r'<meta name="description" content="[^"]+"', "description"),
+                                     (r'<link rel="canonical" href="' + base + r'[^"]*">', "canonical"),
+                                     (r'hreflang="ar"', "hreflang ar"),
+                                     (r'hreflang="en"', "hreflang en"),
+                                     (r'<h1[\s>]', "h1")):
+                      if not re.search(tag, html):
+                          bad.append(page + " -> missing " + label)
+
+          for f in ("manifest.webmanifest", "sw.js", "robots.txt", "sitemap.xml",
+                    "og-cover.png", "tools/build-ar.py"):
               if not os.path.exists(f): bad.append("missing file: " + f)
-          print("\n".join(bad) if bad else "All internal links OK")
+
+          sitemap = open("sitemap.xml", encoding="utf-8").read()
+          for loc in re.findall(r"<loc>([^<]+)</loc>", sitemap):
+              rel = loc[len(base):] if loc.startswith(base) else None
+              if rel is None:
+                  bad.append("sitemap entry outside the site: " + loc); continue
+              if rel.endswith("/") or not rel:
+                  target = os.path.normpath(os.path.join(rel or ".", "index.html"))
+              else:
+                  target = os.path.normpath(rel)
+              if not os.path.exists(target):
+                  bad.append("sitemap entry has no page: " + loc)
+
+          print("\n".join(bad) if bad else "All internal links, files and page basics OK")
           sys.exit(1 if bad else 0)
           PY
