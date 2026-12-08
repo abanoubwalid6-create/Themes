@@ -1,5 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://abanoubwalid6-create.github.io/Themes/</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://abanoubwalid6-create.github.io/Themes/apps.html</loc><lastmod>2026-12-06</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://abanoubwalid6-create.github.io/Themes/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://abanoubwalid6-create.github.io/Themes/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://abanoubwalid6-create.github.io/Themes/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://abanoubwalid6-create.github.io/Themes/"/>
+  </url>
+  <url>
+    <loc>https://abanoubwalid6-create.github.io/Themes/ar/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://abanoubwalid6-create.github.io/Themes/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://abanoubwalid6-create.github.io/Themes/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://abanoubwalid6-create.github.io/Themes/"/>
+  </url>
+  <url>
+    <loc>https://abanoubwalid6-create.github.io/Themes/apps.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://abanoubwalid6-create.github.io/Themes/apps.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://abanoubwalid6-create.github.io/Themes/ar/apps.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://abanoubwalid6-create.github.io/Themes/apps.html"/>
+  </url>
+  <url>
+    <loc>https://abanoubwalid6-create.github.io/Themes/ar/apps.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://abanoubwalid6-create.github.io/Themes/apps.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://abanoubwalid6-create.github.io/Themes/ar/apps.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://abanoubwalid6-create.github.io/Themes/apps.html"/>
+  </url>
 </urlset>
