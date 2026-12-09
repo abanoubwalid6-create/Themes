@@ -111,6 +111,14 @@ html[lang="ar"] .lead{font-size:16.5px;line-height:1.8}
 .sec h2{font-size:15px;font-weight:500;color:var(--text2);margin-bottom:16px}
 .sechead{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:12px}
 .sechead h2{margin-bottom:0}
+.appband{display:flex;align-items:center;gap:14px;margin:20px 0 0;padding:16px;border-radius:var(--r-card);background:linear-gradient(135deg,rgba(255,122,41,.18),rgba(255,122,41,.05));border:1px solid rgba(255,122,41,.5);text-decoration:none;color:inherit;transition:border-color .15s var(--ease),transform .15s var(--ease)}
+.appband:hover{border-color:var(--accent);transform:translateY(-1px)}
+.appband .abi{flex:none;width:44px;height:44px;border-radius:12px;background:var(--accent);color:#0b0d14;display:grid;place-items:center}
+.appband .abt{display:flex;flex-direction:column;gap:3px;min-width:0}
+.appband .abt b{font-size:17px;letter-spacing:-.01em}
+.appband .abt i{font-size:13px;color:var(--text2);font-style:normal}
+.appband .abg{margin-inline-start:auto;flex:none;color:var(--accent);font-size:18px;line-height:1}
+html[lang="ar"] .appband .abt b,html[lang="ar"] .appband .abt i{font-family:var(--font-ar)}
 .seclink{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);transition:color .15s var(--ease)}
 .seclink:hover{color:var(--text)}
 html[dir="rtl"] .seclink svg{transform:scaleX(-1)}
@@ -272,9 +280,15 @@ html[lang="ar"] .uk,html[lang="ar"] .ct,html[lang="ar"] .soonTag,html[lang="ar"]
         <a class="btn btn-ghost" href="#channels" data-i18n="explore">Explore channels</a>
         <button class="shr" type="button" id="shareBtn" aria-label="Share this page"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.4 10.7l7.2-4.4M8.4 13.3l7.2 4.4"/></svg></button>
       </div>
+      <a class="appband rv" style="--i:4" href="apps.html">
+        <span class="abi" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.6" y="3.6" width="6.8" height="6.8" rx="2"/><rect x="13.6" y="3.6" width="6.8" height="6.8" rx="2"/><rect x="3.6" y="13.6" width="6.8" height="6.8" rx="2"/><rect x="13.6" y="13.6" width="6.8" height="6.8" rx="2"/></svg></span>
+        <span class="abt"><b data-i18n="bandTitle">Apps library</b><i data-i18n="bandSub">Every app we post, with its direct link</i></span>
+        <span class="abg" aria-hidden="true">&#8599;</span>
+      </a>
+
     </section>
     <section class="sec" id="channels">
-      <div class="sechead"><h2 data-i18n="channelsTitle">Channels</h2><a class="seclink" href="apps.html"><span data-i18n="appsLink">Apps library</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
+      <div class="sechead"><h2 data-i18n="channelsTitle">Channels</h2></div>
       <div class="search rv"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2"/></svg><input id="chSearch" type="search" autocomplete="off" aria-label="Search channels"><button class="clr" type="button" id="chClear" aria-label="Clear search" hidden>&times;</button></div>
       <div class="cats rv" role="group" aria-label="Channel categories">
         <button class="cat on" type="button" aria-pressed="true" data-cat="all" data-i18n="catAll">All</button>
@@ -340,7 +354,7 @@ document.documentElement.classList.add('js');
       join:'Join Telegram',explore:'Explore channels',
       mq1:'Themes',mq2:'Wallpapers',mq3:'Updates',mq4:'Community',mq5:'4K',
       mq1b:'Themes',mq2b:'Wallpapers',mq3b:'Updates',mq4b:'Community',mq5b:'4K',
-      channelsTitle:'Channels',appsLink:'Apps library',contactTitle:'Contact',faqTitle:'FAQ',pickApps:'Apps',pickAppsSub:'App library',pickThemes:'Themes',pickThemesSub:'Themes & styles',pickFonts:'Fonts',pickFontsSub:'Fonts & type',soon:'Soon',
+      channelsTitle:'Channels',appsLink:'Apps library',bandTitle:'Apps library',bandSub:'Every app we post, with its direct link',contactTitle:'Contact',faqTitle:'FAQ',pickApps:'Apps',pickAppsSub:'App library',pickThemes:'Themes',pickThemesSub:'Themes & styles',pickFonts:'Fonts',pickFontsSub:'Fonts & type',soon:'Soon',
       mailKicker:'Ads · Ideas · Requests',bandDesc:'Ads, suggestions or requests — no forms, just email.',mailTitle:'Got an idea?',mailDesc:'Ads, suggestions or requests. Send them straight to our inbox.',searchPh:'Search channels',noRes:'No channels match that.',catAll:'All',catThemes:'Themes',catWallpapers:'Wallpapers',catUpdates:'Updates',catCommunity:'Community',catApps:'Apps',updatesTitle:'Latest',updKicker:'Latest drop',updName:'Gboard Blur · GboardWu.apk',updMeta:'86.2 MB · Dec 5, 2026 · Telegram',statCh:'Telegram channels & groups',statCat:'Categories',statMem:'Members + followers · snapshot',gboardTitle:'Gboard Blur',gboardDesc:'Frosted-glass blur for your keyboard. One APK, a much cleaner look.',appsTitle:'HyperOS Apps Hub',appsDesc:'A curated library of Xiaomi & HyperOS apps.',telegramTitle:'Telegram',telegramDesc:'Main updates and releases.',communityTitle:'Community',communityDesc:'Talk, ask and share with Xiaomi fans.',wallpaperTitle:'Wallpapers',wallpaperDesc:'4K wallpapers and visual packs.',whatsappTitle:'WhatsApp',whatsappDesc:'Fast alerts and quick notifications.',youtubeTitle:'YouTube',youtubeDesc:'Videos, reviews and theme showcases.',
       q1:'Is Xiaomi Studio official?',a1:'No. Xiaomi Studio is an independent fan and community hub.',q2:'Is it free to join?',a2:'Yes. The linked Telegram channels and posts are free to open and join.',q3:'Can I switch languages?',a3:'Yes. Use the language button at the top of the page.',footerBig:'Xiaomi Studio',footer:'Community made for Xiaomi fans.',featured:'Featured',report:'Report a problem',devAndroid:'Get Telegram for Android',devIos:'Get Telegram for iPhone',qrCap:'Scan to open on your phone',backTop:'Back to top',libLink:'Apps catalogue'
     },
@@ -350,7 +364,7 @@ document.documentElement.classList.add('js');
       join:'انضم إلى تليجرام',explore:'استكشف القنوات',
       mq1:'ثيمات',mq2:'خلفيات',mq3:'تحديثات',mq4:'مجتمع',mq5:'4K',
       mq1b:'ثيمات',mq2b:'خلفيات',mq3b:'تحديثات',mq4b:'مجتمع',mq5b:'4K',
-      channelsTitle:'القنوات',appsLink:'مكتبة التطبيقات',contactTitle:'تواصل',faqTitle:'الأسئلة',pickApps:'تطبيقات',pickAppsSub:'مكتبة التطبيقات',pickThemes:'ثيمات',pickThemesSub:'ثيمات وأشكال',pickFonts:'خطوط',pickFontsSub:'خطوط وكتابة',soon:'قريبًا',
+      channelsTitle:'القنوات',appsLink:'مكتبة التطبيقات',bandTitle:'مكتبة التطبيقات',bandSub:'كل تطبيق بننزله، بلينك المنشور',contactTitle:'تواصل',faqTitle:'الأسئلة',pickApps:'تطبيقات',pickAppsSub:'مكتبة التطبيقات',pickThemes:'ثيمات',pickThemesSub:'ثيمات وأشكال',pickFonts:'خطوط',pickFontsSub:'خطوط وكتابة',soon:'قريبًا',
       mailKicker:'إعلانات · أفكار · طلبات',bandDesc:'إعلانات، اقتراحات أو طلبات — من غير فورمات، إيميل وخلاص.',mailTitle:'عندك فكرة؟',mailDesc:'عندك إعلان أو اقتراح أو طلب؟ ابعتهولنا على الإيميل.',searchPh:'دوّر في القنوات',noRes:'مفيش قناة بالاسم ده.',catAll:'الكل',catThemes:'ثيمات',catWallpapers:'خلفيات',catUpdates:'تحديثات',catCommunity:'مجتمع',catApps:'تطبيقات',updatesTitle:'آخر التحديثات',updKicker:'أحدث إصدار',updName:'جيبورد بلور · GboardWu.apk',updMeta:'86.2 م.ب · 5 ديسمبر 2026 · تيليجرام',statCh:'قنوات وجروبات تيليجرام',statCat:'تصنيفات',statMem:'أعضاء ومتابعين · لقطة',gboardTitle:'جيبورد بلور',gboardDesc:'تأثير زجاجي ضبابي لكيبوردك. ملف واحد ومظهر أنظف وأشيك.',appsTitle:'HyperOS Apps Hub',appsDesc:'مكتبة مختارة لتطبيقات شاومي وHyperOS.',telegramTitle:'تيليجرام',telegramDesc:'أهم التحديثات والإصدارات.',communityTitle:'المجتمع',communityDesc:'اسأل وشارك وتواصل مع محبي شاومي.',wallpaperTitle:'الخلفيات',wallpaperDesc:'خلفيات 4K وحزم بصرية.',whatsappTitle:'واتساب',whatsappDesc:'تنبيهات سريعة وإشعارات مباشرة.',youtubeTitle:'يوتيوب',youtubeDesc:'فيديوهات ومراجعات وعرض للثيمات.',
       q1:'هل Xiaomi Studio موقع رسمي؟',a1:'لا. Xiaomi Studio منصة مستقلة لمحبي شاومي والمجتمع.',q2:'هل الانضمام مجاني؟',a2:'نعم. قنوات تيليجرام ومنشوراته المرتبطة مجانية للفتح والانضمام.',q3:'هل أستطيع تغيير اللغة؟',a3:'نعم. استخدم زر اللغة الموجود أعلى الصفحة.',footerBig:'Xiaomi Studio',footer:'مجتمع لمحبي شاومي.',featured:'الأهم',report:'بلّغ عن مشكلة',devAndroid:'حمّل تيليجرام للأندرويد',devIos:'حمّل تيليجرام للآيفون',qrCap:'امسح الكود لفتح الموقع على موبايلك',backTop:'العودة للأعلى',libLink:'كتالوج التطبيقات'
     }
